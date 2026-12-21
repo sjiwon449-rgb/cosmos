@@ -48,7 +48,7 @@ button{cursor:pointer}
   </div>
   <nav class="tabs">
     <a href="#apply" data-r="apply">탑승 절차</a>
-    <a href="#ticket" data-r="ticket">내 탑승권</a>
+    <a href="#ticket" data-r="ticket" id="tkTab" hidden>내 탑승권</a>
     <a href="#archive" data-r="archive" class="lock" id="arcTab">기록 열람</a>
   </nav>
 </header>
@@ -87,10 +87,10 @@ button{cursor:pointer}
     <div>
       <div class="docno mono"><span>문서번호 LK09-TERRA2-201</span><span>발신 NASA 심우주탐사국</span><span id="docTime"></span></div>
       <span class="stamp">1급 기밀</span>
-      <h1>탑승 대상자<br>확정 통지</h1>
-      <p class="lead">귀하는 제2지구 <b>테라-II</b> 2차 선발 탐사대 탑승 대상자로 확정되었습니다.</p>
+      <h1>2차 선발 탐사대<br>지원 접수</h1>
+      <p class="lead">제2지구 <b>테라-II</b>로 향할 2차 선발 탐사대 지원을 받습니다.</p>
       <p>1차 선발 탐사대(LK-09)는 착륙 후 72시간 동안 정상 임무를 수행하였으며, 현재 기지는 비상 통신망으로 운용 중입니다. 2차 탐사대는 1차 탐사대의 임무를 인계받습니다.</p>
-      <p class="small">본 통지는 귀하가 열람하기 전에 작성되었습니다.</p>
+      <p>지원자는 동의서와 설문을 모두 제출한 뒤 심사를 기다려야 합니다. 선정된 대원에게만 탑승권이 발급됩니다.</p><p class="small">본 공고는 귀하가 열람하기 전에 작성되었습니다.</p>
     </div>
     <svg class="art" viewBox="0 0 400 320" role="img" aria-label="안개 낀 테라-II 지표. 발가락이 없는 타원형 발자국이 경계 말뚝 앞까지 이어지다 끊겨 있다.">
       <defs>
@@ -126,10 +126,10 @@ button{cursor:pointer}
     <div><b>19.4°C</b><span>주간 평균 기온</span></div>
     <div class="warn"><b id="since">--</b><span>1차 탐사대 마지막 교신 이후</span></div>
   </div>
-  <p class="small" style="margin:0 0 10px">탑승 전 아래 절차를 모두 이행하여야 합니다.</p>
+  <p class="small" style="margin:0 0 10px">선정까지 아래 절차를 거칩니다.</p>
   <ol class="steps" id="stepList"></ol>
-  <button class="btn" data-go="1">절차 시작</button>
-  <p class="small" style="margin-top:12px">작성한 내용은 이 기기에만 저장됩니다. 부스 방문 전날 미리 작성해 두고, 당일 <b>내 탑승권</b> 탭을 보여 주세요.</p>
+  <button class="btn" data-go="1">지원하기</button>
+  <p class="small" style="margin-top:12px">작성한 내용은 이 기기에만 저장됩니다. 부스 방문 전에 미리 지원해 두고, 선정 후 열리는 <b>내 탑승권</b> 탭을 당일 보여 주세요.</p>
 </section>
 
 <style>
@@ -175,8 +175,8 @@ label.f{display:block;font-size:13px;color:var(--pdim);margin-bottom:4px}
   <article class="doc">
     <span class="stamp">1급 기밀</span>
     <div class="docno mono"><span>절차 2 / 6</span><span>LK09-TERRA2-202</span></div>
-    <h2>보험 가입 및 서약</h2>
-    <p>탑승 대상자는 아래 약관과 서약 전문을 끝까지 열람한 후 일괄 동의하여야 합니다.</p>
+    <h2>지원 동의서 및 설문</h2>
+    <p>지원자는 아래 약관과 서약 전문을 끝까지 열람한 후 일괄 동의하여야 합니다. 동의하지 않으면 심사 대상에서 제외됩니다.</p>
 
     <div class="terms" id="terms" tabindex="0" aria-label="약관 및 서약 전문">
       <h4>① 주영생명 심우주 탐사대원 단체 생명보험 약관</h4>
@@ -253,7 +253,7 @@ label.f{display:block;font-size:13px;color:var(--pdim);margin-bottom:4px}
       <p class="small" id="vmsg" style="margin:8px 0 0">녹음은 실제로 저장되지 않습니다.</p>
       <div class="acts"><button class="btn" id="vBtn" type="button">읽기 시작</button></div>
     </div>
-    <div class="acts" id="toTicket" hidden><button class="btn" id="issueBtn">탑승권 발급</button></div>
+    <div class="acts" id="toTicket" hidden><button class="btn" id="issueBtn">지원서 제출</button></div>
   </article>
 </section>
 
@@ -276,11 +276,23 @@ label.f{display:block;font-size:13px;color:var(--pdim);margin-bottom:4px}
 .tip{font-size:14px;color:#bdb9ae;border-left:2px solid var(--red);padding:2px 0 2px 12px;margin:16px 0}
 </style>
 <section class="wrap" data-step="3" hidden>
-  <div class="docno mono" style="margin-top:26px"><span>절차 4 / 6</span><span>LK09-TERRA2-204</span></div>
-  <h2 style="font-size:clamp(26px,5vw,36px)">탑승권이 발급되었습니다</h2>
-  <div class="tkwrap" id="tkA"></div>
-  <p class="tip">부스 입장 전 <b>내 탑승권</b> 탭을 진행 요원에게 보여 주십시오. 탑승권은 이 기기·이 브라우저에만 저장되니 <b>화면을 캡처</b>해 두는 것을 권장합니다.</p>
-  <button class="btn" data-go="4">사전 교육 받기</button>
+  <div id="waitBox">
+    <div class="docno mono" style="margin-top:26px"><span>절차 4 / 6</span><span>LK09-TERRA2-204</span><span id="rcpNo"></span></div>
+    <h2 style="font-size:clamp(26px,5vw,36px)">지원서가 접수되었습니다</h2>
+    <p style="color:#bdb9ae">본부가 지원자의 적합성을 심사하고 있습니다. 결과는 이 화면에 통보됩니다.</p>
+    <div class="facts" style="grid-template-columns:minmax(0,1fr)"><div><b id="cd">--:--</b><span>결과 통보까지</span></div></div>
+    <div class="scan" id="judge" style="margin-top:0"></div>
+    <p class="tip">이 화면을 닫아도 됩니다. 같은 기기·같은 브라우저로 다시 접속하면 결과를 확인할 수 있습니다.</p>
+  </div>
+  <div id="selBox" hidden>
+    <div class="docno mono" style="margin-top:26px"><span>절차 4 / 6</span><span>LK09-TERRA2-204</span><span>선정 통지</span></div>
+    <span class="stamp">선정</span>
+    <h2 style="font-size:clamp(28px,6vw,42px);margin:12px 0 10px">귀하는 2차 선발 탐사대<br>탑승 대상자로 선정되었습니다</h2>
+    <p style="color:#bdb9ae">선정 사유: <b style="color:var(--red2)">1차 선발 탐사대 기록과 일치</b></p>
+    <div class="tkwrap" id="tkA"></div>
+    <p class="tip"><b>내 탑승권</b> 탭이 열렸습니다. 부스 입장 전 진행 요원에게 보여 주십시오. 탑승권은 이 기기·이 브라우저에만 저장되니 <b>화면을 캡처</b>해 두는 것을 권장합니다.</p>
+    <button class="btn" data-go="4">사전 교육 받기</button>
+  </div>
 </section>
 
 <style>
@@ -452,6 +464,7 @@ footer{border-top:1px solid var(--line);color:#5d5a54;font-size:12.5px;padding:1
 const STAFF_CODE = '1428';      // 진행 요원 확인 코드 (부스 운영 전에 바꾸세요)
 const ARCHIVE_FREQ = '142.8';   // 기록 열람 주파수
 const LOST_AFTER_MIN = 25;      // 탑승 확인 후 몇 분 뒤 '교신 두절'로 바뀔지
+const SELECT_DELAY_MIN = 3;    // 지원서 제출 후 선정 통보까지 걸리는 시간(분)
 const KEY = 'lk09-terra2-v1';
 
 const $ = id => document.getElementById(id);
@@ -459,7 +472,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const pad = n => String(n).padStart(2, '0');
 const rnd = n => Math.floor(Math.random() * n);
 
-let S = {step:0, agreed:false, policy:'', sig:'', cs:'', party:1, voice:false, ticket:null, edu:false, pw:null, staff:0, arc:false, alertSeen:false};
+let S = {submitted:0, selected:false, rcp:'', step:0, agreed:false, policy:'', sig:'', cs:'', party:1, voice:false, ticket:null, edu:false, pw:null, staff:0, arc:false, alertSeen:false};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -480,7 +493,7 @@ setInterval(() => { if (Math.random() < .5) glitchUntil = Date.now() + 900; }, 3
 { const f = new Date(Date.now() + 3 * 864e5); $('docTime').textContent = `작성 ${f.getFullYear()}.${pad(f.getMonth() + 1)}.${pad(f.getDate())} 03:58`; }
 
 /* step list */
-const STEPS = ['확정 통지', '보험 가입·서약', '대원 등록', '탑승권 발급', '사전 교육', '탑승 승인'];
+const STEPS = ['지원 공고', '동의서·설문', '대원 등록', '심사·선정', '사전 교육', '탑승 승인'];
 const drawSteps = () => {
   $('stepList').innerHTML = STEPS.map((s, i) => `<li class="${i < S.step ? 'done' : i === S.step ? 'on' : ''}">${i + 1}. ${s}</li>`).join('');
 };
@@ -490,7 +503,7 @@ const show = n => {
   document.querySelectorAll('#v-apply [data-step]').forEach(sec => sec.hidden = Number(sec.dataset.step) !== n);
   drawSteps();
   if (n === 1) sizeSig();
-  if (n === 3) $('tkA').innerHTML = ticketHTML();
+  if (n === 3) drawJudge();
   if (n === 4) startEdu();
   if (n === 5) drawDone();
   window.scrollTo(0, 0);
@@ -641,13 +654,49 @@ function voiceDone() {
   $('toTicket').hidden = false;
 }
 $('issueBtn').addEventListener('click', () => {
+  if (!S.submitted) { S.submitted = Date.now(); S.rcp = 'R-' + String(rnd(9000) + 1000); save(); }
+  show(3);
+});
+
+/* ---------- step 3: judging -> selection ---------- */
+const JUDGE = [
+  '지원서 수신 확인',
+  '약관 및 서약 동의 확인',
+  '적합성 자가 신고 분석 중…',
+  '음성 샘플 대조 중…',
+  '음성 샘플 2건 일치율 100.0% · 동일인으로 처리',
+  '1차 선발 탐사대 기록과 대조 중…',
+  'DAY 3 03:58 기록에서 지원자의 콜사인 확인',
+  '최종 심사 중…'
+];
+let judgeTimer = null;
+function selectNow() {
+  S.selected = true;
   if (!S.ticket) {
     const d = new Date();
     S.ticket = { no: '2-' + String(rnd(900) + 100), gate: '에어록 ' + 'ABC'[rnd(3)], issued: `${d.getMonth() + 1}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
-    save();
   }
-  show(3);
-});
+  save();
+  $('tkTab').hidden = false;
+}
+function drawJudge() {
+  $('rcpNo').textContent = '접수번호 ' + S.rcp;
+  clearInterval(judgeTimer);
+  const total = SELECT_DELAY_MIN * 60000;
+  const upd = () => {
+    const el = Date.now() - S.submitted;
+    if (!S.selected && el >= total) selectNow();
+    $('waitBox').hidden = S.selected; $('selBox').hidden = !S.selected;
+    if (S.selected) { $('tkA').innerHTML = ticketHTML(); clearInterval(judgeTimer); drawSteps(); return; }
+    const left = Math.max(0, Math.ceil((total - el) / 1000));
+    $('cd').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
+    const k = Math.min(JUDGE.length, 1 + Math.floor(el / total * JUDGE.length));
+    $('judge').innerHTML = JUDGE.slice(0, k).map((t, i) => `<div class="${i === 4 || i === 6 ? 'r' : ''}">&gt; ${esc(t)}</div>`).join('');
+  };
+  upd(); judgeTimer = setInterval(upd, 1000);
+}
+if (S.submitted && !S.selected && Date.now() - S.submitted >= SELECT_DELAY_MIN * 60000) selectNow();
+if (S.selected) $('tkTab').hidden = false;
 if (S.cs) { $('cs').value = S.cs; $('party').value = String(S.party); $('cs').disabled = true; $('party').disabled = true; $('regBtn').disabled = true; $('scan').hidden = false; $('scan').innerHTML = '<div>&gt; 대조 결과: 동일인. 등록을 계속합니다.</div>'; showVoice(); }
 
 /* ---------- ticket ---------- */
@@ -775,6 +824,8 @@ $('quiz').addEventListener('click', e => {
   $('finBtn').disabled = !qOk.every(Boolean);
 });
 $('finBtn').addEventListener('click', () => { S.edu = true; save(); show(5); });
+// 교육 단계로 넘어가기 전 선정 필수
+document.addEventListener('click', e => { const g = e.target.closest('[data-go="4"]'); if (g && !S.selected) { e.stopImmediatePropagation(); } }, true);
 
 /* ---------- step 5 ---------- */
 function drawDone() {
@@ -839,7 +890,8 @@ $('snd').addEventListener('click', () => {
 /* ---------- routing ---------- */
 const route = () => {
   const r = (location.hash || '#apply').slice(1);
-  const v = ['apply', 'ticket', 'archive'].includes(r) ? r : 'apply';
+  let v = ['apply', 'ticket', 'archive'].includes(r) ? r : 'apply';
+  if (v === 'ticket' && !S.selected) v = 'apply';
   ['apply', 'ticket', 'archive'].forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.r === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('arcTab').style.opacity = S.arc ? '1' : '.45';
