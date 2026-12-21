@@ -393,7 +393,14 @@ h4{font-size:16.5px;margin:22px 0 8px}
 .entry{border-bottom:1px solid var(--line);padding:14px 4px}
 .entry .when{font-size:13.5px;font-weight:700;color:var(--pri)}
 .entry p{margin:4px 0 0;font-size:15px}
-.red{background:#222;color:transparent;user-select:none}
+.red{background:#222;color:transparent;user-select:none;border-radius:1px;word-break:break-all;overflow-wrap:anywhere}
+.copy{display:inline-block;vertical-align:middle;margin-left:6px;border:2px solid #c62828;color:#c62828;font-size:12.5px;font-weight:800;padding:1px 8px;transform:rotate(-3deg)}
+.entry h5{font-size:15.5px;margin:2px 0 0}
+.entry .who{font-size:13px;color:var(--sub)}
+.entry .rec{background:#f7f8fa;border:1px solid var(--line);padding:10px 12px;margin-top:8px;font-size:14.5px;line-height:1.8}
+.entry .rec .u{color:var(--req);font-weight:600}
+.orig{margin-top:18px;border:1px dashed #9aa1ab;padding:18px;text-align:center;color:var(--sub);font-size:15px}
+.orig b{color:var(--ink)}
 .freq{margin-top:20px}
 .freq label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 </style>
@@ -413,10 +420,14 @@ h4{font-size:16.5px;margin:22px 0 8px}
     </div>
     <article class="bv" id="arcDoc" hidden>
       <div class="bv-h">
-        <h3>제2지구 선발 탐사대(LK-09) 현장 기록지 [일부 비공개]</h3>
+        <h3>제2지구 선발 탐사대(LK-09) 현장 기록지 <span class="copy">사본 · 일부 비공개</span></h3>
         <ul class="meta"><li>문서번호<b>LK09-TERRA2-LOG</b></li><li>보안등급<b>1급</b></li><li>작성자<b>1차 탐사대장 최지웅</b></li></ul>
       </div>
+      <h4 style="margin:18px 4px 8px">1. 착륙 직후 초기 환경 및 생체 계측 요약</h4>
+      <table class="tbl" id="envTbl"><tbody></tbody></table>
+      <h4 style="margin:22px 4px 0">2. 일자별 작전 수행 및 이상 징후 기록</h4>
       <div id="entries"></div>
+      <div class="orig">이후 기록은 사본에 포함되지 않았습니다.<br><b>원본 보관 위치: 테라-II 관측 기지</b></div>
     </article>
   </div>
 </main>
@@ -824,7 +835,7 @@ $('staffBtn').addEventListener('click', () => {
 });
 $('freqBtn').addEventListener('click', () => {
   const v = $('freqIn').value.trim();
-  if (parseFloat(v).toFixed(1) === ARCHIVE_FREQ) { S.arc = true; save(); $('freqMsg').textContent = '수신 성공. 기록 열람 권한이 부여되었습니다.'; setTimeout(route, 600); }
+  if (v === ARCHIVE_FREQ || (!isNaN(parseFloat(v)) && parseFloat(v).toFixed(1) === ARCHIVE_FREQ)) { S.arc = true; save(); $('freqMsg').textContent = '수신 성공. 기록 열람 권한이 부여되었습니다.'; setTimeout(route, 600); }
   else $('freqMsg').textContent = v ? `${v} MHz · 수신되는 신호가 없습니다.` : '';
 });
 
@@ -838,14 +849,28 @@ $('alClose').addEventListener('click', () => $('alert').hidden = true);
 
 /* ---------- archive ---------- */
 const R = n => `<span class="red">${'■'.repeat(n)}</span>`;
-const ENTRIES = [
-  ['DAY 1 · 14:20', `착륙 성공. 대기 성분은 지구와 거의 같았다. 기지 반경 500m의 토양과 수질에서 유해 물질은 검출되지 않았다. 주변의 푸른 이끼와 덩굴은 바람이 없는데도 미세하게 파동을 일으킨다. 대원들은 인류의 새 정착지를 찾았다고 믿고 있다.`],
-  ['DAY 2 · 18:10', `기지 북쪽 능선에서 보행 흔적 발견. 보폭은 성인 남성과 같으나 발가락 구분이 없는 매끄러운 타원형이다. 흔적은 어제 설치한 경계 말뚝 바로 앞에서 끊겼다. 주변 식생이 하루 만에 약 15cm 자랐다.`],
-  ['DAY 2 · 21:45', `일몰 후 관측 장비에 노이즈 유입. 30분 전 신지원 대원이 송출한 무전 파형이 0.01초 단위로 쪼개져 저주파 채널에서 반복 재생되고 있다. 무언가가 우리의 목소리를 ${R(4)}하고 있다.`],
-  ['DAY 3 · 02:30', `주 전력 차단. 에어록 쪽에 있던 ${R(3)} 대원이 격벽 너머에서 자신을 부르는 ${R(3)} 대원의 목소리를 들었다며 수동 레버를 당겼다. 해치가 반쯤 열렸고, ${R(9)} 그를 밖으로 끌어냈다.`],
-  ['DAY 3 · 03:58', `통제실 격벽을 용접해 봉쇄했다. 문 너머에서 실종된 대원의 목소리와 방금 내가 지른 비명이 동시에 들린다. 유리창 너머로 관절이 비정상적으로 꺾인 실루엣들이 ${R(5)}. 이 행성 전체가 ${R(6)}다. 어둠 속에서 목소리에 대답하지 말고 즉시 ${R(8)}`]
+const ENV = [
+  ['대기 조성 및 기압', '질소 77.8% / 산소 21.1% (1.01 atm)', '호흡 보호구 해제 가능 수준. 지구 표준 대기와 99.4% 일치함.'],
+  ['표면 중력 및 기온', '0.98G / 주간 19.4°C, 야간 -2.1°C', '일몰 직후 복사 냉각 속도가 비정상적으로 빠르며 짙은 안개가 형성됨.'],
+  ['생태 및 토양 반응', '다수의 엽록소 유사 이끼류 분포', `동물질 유해균 및 포자 미검출. 다만 ${R(14)}`],
+  ['전자기파 및 음향', '저주파 배경 잡음 (14.2 Hz ~ 18.9 Hz)', `초기엔 지각 진동으로 판단했으나, ${R(18)}`]
 ];
-$('entries').innerHTML = ENTRIES.map(e => `<div class="entry"><div class="when">${e[0]}</div><p>${e[1]}</p></div>`).join('');
+$('envTbl').querySelector('tbody').innerHTML = ENV.map(r => `<tr><th>${r[0]}</th><td><b>${r[1]}</b><br><span style="color:var(--sub)">${r[2]}</span></td></tr>`).join('');
+const ENTRIES = [
+  ['DAY 1 — 14:20', '착륙 성공 및 기지 외곽 1차 정찰', '작성: 대장 최지웅',
+   `모듈 착륙이 오차 없이 완료되었다. 해치를 개방하자마자 계측기가 지구와 거의 동일한 대기 성분을 가리켰다. 부대장 홍주찬과 대원 신지원이 기지 반경 500m 구역의 토양과 수질 시료를 채취했고, 유해 물질은 전혀 검출되지 않았다. 주변을 뒤덮은 푸른 이끼와 덩굴 식물은 바람이 불지 않는데도 미세하게 파동을 일으키며 빛을 흡수한다. 본부에 첫 성공 교신을 송신했으며 대원들 모두 인류의 새로운 정착지를 찾았다는 확신에 차 있다.`],
+  ['DAY 2 — 18:10', '주간 정밀 탐사 중 발견된 기이한 흔적', '작성: 부대장 홍주찬',
+   `오후 정찰 도중 대원 이승준이 기지 북쪽 능선 진흙 지대에서 정체불명의 보행 흔적을 발견했다. 보폭과 발 크기는 성인 남성과 정확히 일치했지만, 발바닥 굴곡이나 발가락의 구분이 전혀 없는 매끄러운 타원형 자국이었다. 더 기이한 점은 그 발자국이 ${R(22)} 있다는 것이다. 주변 식생의 높이가 어제보다 평균 15cm가량 높아진 점도 석연치 않다.`],
+  ['DAY 2 — 21:45', '관측 장비 노이즈 및 음향 모방 현상', '작성: 대장 최지웅',
+   `일몰 후 기온이 영하로 떨어지면서 천체 망원경과 장거리 레이더에 기이한 노이즈가 유입되기 시작했다. 단순한 기계적 잡음이 아니다. 30분 전 신지원 대원이 기상 보고를 위해 송출했던 무전 파형이 ${R(16)} 반복 재생되고 있다. 마치 어둠 속의 무언가가 ${R(20)}. ${R(30)}`],
+  ['DAY 3 — 01:12', '미확인 채널 음성 복제 사건 녹취록', '기지 내 비상 무전 기록 · 녹음: 대원 신지원',
+   `<div class="rec">01:12:04 [홍주찬]: 외곽 감시 카메라 3번 구역, 안개 너머로 사람 그림자 같은 게 서 있다. 이승준, 지금 막사 밖에 나가 있나?<br>01:12:11 [이승준]: 아닙니다, 부대장님. 저는 지금 중앙 콘솔 옆에서 산소 탱크 점검 중입니다. 밖에는 아무도 없습니다.<br>01:12:19 <span class="u">[${R(4)}]</span>: ${R(26)}<br>01:12:24 [최지웅]: ${R(20)}<br>01:12:31 <span class="u">[${R(4)}]</span>: ${R(14)}</div>`],
+  ['DAY 3 — 02:30', `주 전력 차단 및 대원 ${R(3)} 실종`, '작성: 대장 최지웅',
+   `기지 외부 생체 전기장 수치가 급격히 치솟더니 주 원자로 전력 공급이 완전히 끊겼다. ${R(34)} ${R(28)} ${R(22)}`],
+  ['DAY 3 — 03:58', '제2지구 관측 기지 주 통제실 최종 기록', '작성: 대장 최지웅',
+   `${R(40)} ${R(26)} … 어둠 속에서 ${R(3)}에 대답하지 말고 ${R(10)}`]
+];
+$('entries').innerHTML = ENTRIES.map(e => `<div class="entry"><div class="when">${e[0]}</div><h5>${e[1]}</h5><div class="who">${e[2]}</div>${e[3].startsWith('<div') ? e[3] : `<p>${e[3]}</p>`}</div>`).join('');
 
 /* ---------- sound ---------- */
 let audio = null, master = null;
