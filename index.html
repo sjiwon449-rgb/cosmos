@@ -267,7 +267,7 @@ h4{font-size:16.5px;margin:22px 0 8px}
   <form id="regForm" autocomplete="off">
     <table class="ftbl"><tbody>
       <tr><th><label for="cs">콜사인 <span class="req">*</span></label></th><td><input type="text" id="cs" maxlength="10" placeholder="2~10자" required></td></tr>
-      <tr><th><label for="party">동행 대원 수</label></th><td><select id="party"><option value="1">본인만</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></td></tr>
+      <tr><th><label for="party">탑승 인원</label></th><td><select id="party"><option value="1">1명 (본인만)</option><option value="2">2명 (본인 포함)</option></select><p class="small" style="margin:6px 0 0">1회 탑승은 최대 2명까지 가능합니다.</p></td></tr>
     </tbody></table>
     <div class="btns"><button class="btn" id="regBtn">콜사인 등록</button></div>
   </form>
@@ -776,7 +776,7 @@ function drawJudge() {
 }
 if (S.submitted && !S.selected && Date.now() - S.submitted >= SELECT_DELAY_SEC * 1000) selectNow();
 if (S.selected) $('tkTab').hidden = false;
-if (S.cs) { $('cs').value = S.cs; $('party').value = String(S.party); $('cs').disabled = true; $('party').disabled = true; $('regBtn').disabled = true; $('scan').hidden = false; $('scan').innerHTML = '<div>&gt; 대조 결과: 동일인. 등록을 계속합니다.</div>'; showVoice(); }
+if (S.cs) { $('cs').value = S.cs; $('party').value = String(Math.min(2, S.party)); $('cs').disabled = true; $('party').disabled = true; $('regBtn').disabled = true; $('scan').hidden = false; $('scan').innerHTML = '<div>&gt; 대조 결과: 동일인. 등록을 계속합니다.</div>'; showVoice(); }
 
 /* ---------- ticket ---------- */
 function status() {
@@ -794,7 +794,7 @@ function ticketHTML() {
       <tr><th>콜사인</th><td class="cs">${esc(S.cs)}</td></tr>
       <tr><th>접수번호</th><td>${esc(S.rcp || '-')}</td></tr>
       <tr><th>증권번호</th><td>${esc(S.policy)}</td></tr>
-      <tr><th>동행 대원</th><td>${esc(S.party)}명</td></tr>
+      <tr><th>탑승 인원</th><td>${esc(Math.min(2, S.party))}명</td></tr>
       <tr><th>탑승 게이트</th><td>${esc(S.ticket.gate)}</td></tr>
       <tr><th>발급 일시</th><td>${esc(S.ticket.issued)}</td></tr>
       <tr><th>암구호</th><td>${S.pw ? esc(S.pw[0] + ' / ' + S.pw[1]) : '-'}</td></tr>
