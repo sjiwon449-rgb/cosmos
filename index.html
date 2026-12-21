@@ -54,11 +54,11 @@ button{cursor:pointer}
   </a>
 </div></header>
 <nav class="gnb"><div class="tabs">
-  <span>기관소개</span>
+  <a href="#about" data-r="about">기관소개</a>
   <a href="#apply" data-r="apply">탐사대 지원</a>
   <a href="#ticket" data-r="ticket" id="tkTab" hidden>탑승권 조회</a>
   <a href="#archive" data-r="archive" id="arcTab">자료실</a>
-  <span>알림마당</span>
+  <a href="#notice" data-r="notice">알림마당</a>
 </div></nav>
 <div class="inapp" id="inapp" hidden>카카오톡·인스타그램 앱 안에서 열면 탑승권이 저장되지 않을 수 있습니다. 메뉴에서 <b>다른 브라우저로 열기</b>(Safari·Chrome)를 선택해 주세요.</div>
 
@@ -481,6 +481,106 @@ h4{font-size:16.5px;margin:22px 0 8px}
       </div>
       <div id="entries"></div>
     </article>
+  </div>
+</main>
+
+<style>
+.gr{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr)}}
+.ph{aspect-ratio:3/4;border:1px solid var(--line);background:#e9ecf0;display:grid;place-items:center;color:#8a919b;font-size:13px;text-align:center;position:relative;overflow:hidden}
+.ph i{position:absolute;inset:0;background:radial-gradient(ellipse 34% 26% at 50% 34%,#c7ccd3 98%,transparent),radial-gradient(ellipse 52% 40% at 50% 100%,#c7ccd3 98%,transparent);opacity:0;animation:ap 11s infinite}
+@keyframes ap{0%,93%{opacity:0}95%,97%{opacity:.9}100%{opacity:0}}
+.greet p{margin:0 0 12px}
+.sign{text-align:right;font-weight:700;margin-top:16px}
+.sign small{display:block;font-weight:400;color:var(--sub)}
+.hist{list-style:none;margin:0;padding:0;border-left:2px solid var(--pri);margin-left:6px}
+.hist li{position:relative;padding:0 0 14px 20px}
+.hist li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--pri)}
+.hist b{display:inline-block;min-width:7.2em;color:var(--pri);font-variant-numeric:tabular-nums}
+.hist li.x{color:#9aa1ab}.hist li.x b{color:#9aa1ab}.hist li.x::before{border-color:#c5cbd4}
+.org{display:grid;gap:10px;justify-items:center}
+.org .bx{border:1px solid var(--line);background:#fff;padding:10px 14px;text-align:center;font-weight:600;min-width:150px}
+.org .top{background:var(--pri);color:#fff;border-color:var(--pri)}
+.org .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+@media(max-width:600px){.org .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.org .row .bx{min-width:0;font-size:14px}
+.org .row .bx small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.vl{width:2px;height:16px;background:var(--line)}
+.map{aspect-ratio:16/7;border:1px solid var(--line);background:#e9ecf0;display:grid;place-items:center;color:#8a919b;font-size:14px}
+</style>
+<main id="v-about" hidden>
+  <div class="sub"><div class="wrap">
+    <div class="bc">홈 &gt; 기관소개</div>
+    <h1>기관소개</h1>
+  </div></div>
+  <div class="wrap cont">
+    <h2 class="tt">국장 인사말</h2>
+    <div class="gr">
+      <div><div class="ph">사진 준비 중<i></i></div></div>
+      <div class="greet">
+        <p>NASA 심우주탐사국 누리집을 찾아 주신 여러분, 반갑습니다.</p>
+        <p>우리 탐사국은 인류가 머물 수 있는 두 번째 지구를 찾기 위해 설립되었습니다. 그리고 마침내 테라-II에서 그 가능성을 확인하였습니다. 대기는 지구와 같고, 기온은 온화하며, 이끼와 덩굴이 땅을 덮고 있습니다. 그곳은 우리를 기다리고 있었습니다.</p>
+        <p>1차 선발 탐사대는 지금도 기지를 지키고 있습니다. 매일 밤 같은 시각에 교신이 들어옵니다. 목소리도, 숨소리도 그대로입니다.</p>
+        <p>저는 이 인사말을 여러분이 이 페이지를 열기 전에 썼고, 여러분이 이 페이지를 닫은 뒤에도 다시 쓰게 될 것입니다. 문장이 조금씩 달라져 있더라도 놀라지 마십시오.</p>
+        <p>2차 선발 탐사대 여러분을 기지에서 기다리겠습니다.</p>
+        <div class="sign">NASA 심우주탐사국장 최지웅<small>(1차 선발 탐사대장 겸임 · <span id="signDate"></span> 취임)</small></div>
+      </div>
+    </div>
+
+    <h2 class="tt">연혁</h2>
+    <ul class="hist" id="hist"></ul>
+
+    <h2 class="tt">조직도</h2>
+    <div class="org">
+      <div class="bx top">국장</div>
+      <div class="vl"></div>
+      <div class="row">
+        <div class="bx">탐사대모집과<small>1차·2차·3차 모집</small></div>
+        <div class="bx">기지운영과<small>격벽·에어록 관리</small></div>
+        <div class="bx">음성대조팀<small>동일 음성 판별</small></div>
+        <div class="bx">귀환자확인과<small>본인 여부 확인</small></div>
+      </div>
+    </div>
+
+    <h2 class="tt">직원 안내</h2>
+    <table class="tbl" id="staffTbl"><thead><tr><th style="width:auto">이름</th><th style="width:auto">담당 업무</th><th style="width:auto">상태</th></tr></thead><tbody></tbody></table>
+
+    <h2 class="tt">오시는 길</h2>
+    <div class="map">지도를 불러올 수 없습니다.</div>
+    <table class="tbl" style="margin-top:12px"><tbody>
+      <tr><th>주소</th><td>제2지구 테라-II 관측 기지 (북쪽 능선 경계 말뚝 앞)</td></tr>
+      <tr><th>대중교통</th><td>없음</td></tr>
+      <tr><th>주차</th><td>불가</td></tr>
+      <tr><th>안내</th><td>오시는 길 안내는 일몰 이후 제공되지 않습니다. 이미 도착하셨다면 문을 열지 말고 그 자리에서 기다리십시오.</td></tr>
+    </tbody></table>
+  </div>
+</main>
+
+<style>
+.board{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:15px}
+.board th{background:var(--th);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.board td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;color:var(--sub);font-size:14px;white-space:nowrap}
+.board td.tl{text-align:left;color:var(--ink);white-space:normal;width:100%}
+.board button{background:none;border:0;padding:0;text-align:left;color:inherit;font-size:15px;cursor:pointer}
+.board button:hover{text-decoration:underline}
+.board .tag{color:var(--pri);font-weight:700;margin-right:4px}
+.board tr.bd td{background:#fafbfc;text-align:left;color:var(--ink);white-space:normal;padding:16px 14px;font-size:15px;line-height:1.75}
+.board tr.bd p{margin:0 0 10px}
+.board tr.bd .ans{border-top:1px dashed var(--line);padding-top:10px;color:var(--sub)}
+@media(max-width:600px){.board .hm{display:none}}
+.pg{display:flex;justify-content:center;gap:4px;margin-top:18px;font-size:14px}
+.pg span{min-width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);color:var(--sub)}
+.pg span.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+</style>
+<main id="v-notice" hidden>
+  <div class="sub"><div class="wrap">
+    <div class="bc">홈 &gt; 알림마당 &gt; 공지사항</div>
+    <h1>알림마당</h1>
+  </div></div>
+  <div class="wrap cont">
+    <p class="small" style="margin:0 0 8px">전체 <b id="nCount">0</b>건</p>
+    <table class="board"><thead><tr><th class="hm">번호</th><th>제목</th><th class="hm">작성자</th><th>등록일</th><th class="hm">조회</th></tr></thead><tbody id="nBody"></tbody></table>
+    <div class="pg"><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>∞</span></div>
   </div>
 </main>
 
@@ -928,12 +1028,67 @@ $('snd').addEventListener('click', () => {
   } catch (e) {}
 });
 
+
+/* ---------- about / notice ---------- */
+const fmtD = d => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+const dayOff = n => fmtD(new Date(Date.now() + n * 864e5));
+const me = () => S.cs || '귀하';
+function drawAbout() {
+  $('signDate').textContent = dayOff(3);
+  const H = [
+    ['2019.03', '심우주탐사국 설립', ''],
+    ['2023.07', '테라-II 대기 조성 관측 (지구 표준 대기와 99.4% 일치)', ''],
+    ['2026.09', '1차 선발 탐사대(LK-09) 결성', ''],
+    [dayOff(-3), '1차 선발 탐사대 테라-II 착륙', ''],
+    [dayOff(-1), '1차 선발 탐사대 마지막 교신 (DAY 3 03:58)', ''],
+    [dayOff(0), '1차 선발 탐사대 마지막 교신 (DAY 3 03:58) 재수신', ''],
+    [dayOff(0), '2차 선발 탐사대 모집 공고', ''],
+    [dayOff(3), '2차 선발 탐사대 출발', ''],
+    [dayOff(3), '2차 선발 탐사대 출발', ''],
+    [dayOff(3), `2차 선발 탐사대 대원 ${me()} 귀환`, ''],
+    [dayOff(3), `2차 선발 탐사대 대원 ${me()} 귀환`, 'x'],
+    [dayOff(6), '3차 선발 탐사대 모집 공고', 'x'],
+    ['0000.00', '본 연혁 작성', 'x']
+  ];
+  $('hist').innerHTML = H.map(h => `<li class="${h[2]}"><b>${esc(h[0])}</b> ${esc(h[1])}</li>`).join('');
+  const ST = [
+    ['최지웅', '국장 · 1차 선발 탐사대장', '근무 중'],
+    ['홍주찬', '기지운영과 · 격벽 관리', '근무 중'],
+    ['이승준', '기지운영과 · 에어록 관리', '외근 (기지 외부)'],
+    ['신지원', '탐사대모집과 · 2차 모집 담당', '근무 중'],
+    ['신지원', '음성대조팀 · 동일 음성 판별', '근무 중'],
+    [me(), '기지운영과 · 2차 선발 탐사대', S.selected ? '근무 중' : '배정 예정']
+  ];
+  $('staffTbl').querySelector('tbody').innerHTML = ST.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+function drawNotice() {
+  const N = [
+    ['공지', '야간 전화 응대 관련 안내', '탐사대모집과', dayOff(0), 41, ['본 기관은 야간(일몰 이후)에 지원자에게 전화를 걸지 않습니다.', '야간에 본 기관 명의로 걸려 오는 전화에는 응답하지 마십시오. 상대가 지원자 본인의 목소리를 사용하더라도 마찬가지입니다.', '이 안내를 야간에 받으셨다면, 이 안내 또한 본 기관이 게시한 것이 아닐 수 있습니다.']],
+    ['안내', '테라-II 2차 선발 탐사대 대원 모집 공고', '탐사대모집과', dayOff(3), 4, ['2차 선발 탐사대 대원을 모집합니다. 자세한 내용은 탐사대 지원 메뉴의 공고문을 확인하십시오.']],
+    ['공지', '동일 지원자 중복 접수 관련 안내', '음성대조팀', dayOff(0), 17, ['같은 콜사인과 같은 서명으로 지원서가 두 번 접수된 사례가 확인되었습니다.', '두 지원서의 제출 시각은 같았으며, 확인 결과 지원자 두 명 모두 자신이 먼저 제출하였다고 답변하였습니다.', '음성 대조 결과 두 지원자는 동일인으로 판정되었습니다. 본 기관은 두 지원자를 모두 선정하였습니다.']],
+    ['안내', '누리집 접속 시각 표시 관련 안내', '기지운영과', dayOff(-1), 88, ['일부 이용자의 화면에 접속 시각이 DAY 3 03:58로 표시되는 현상이 보고되었습니다.', '점검 결과 오류가 아닌 것으로 확인되었습니다. 해당 시각은 이용자의 실제 시각입니다.']],
+    ['FAQ', '1차 탐사대원 가족 문의에 대한 답변', '탐사대모집과', dayOff(-1), 203, ['Q. 어젯밤 남편에게서 전화가 왔습니다. 기지에 별일이 없다고, 문을 열어 달라고 했습니다. 남편은 언제 돌아오나요?', 'A. 1차 선발 탐사대와의 교신은 DAY 3 03:58 이후 두절되었습니다. 그 이후 탐사대원이 지구로 전화를 건 기록은 없습니다. 문은 열지 마십시오.']],
+    ['문의', '문을 열어도 되나요?', me(), 'DAY 3 03:58', 1, ['밖에서 제 목소리가 들립니다. 제 콜사인도 압니다. 암구호도 맞혔습니다.', '저는 지금 안에 있습니다. 문을 열어도 되나요?'], '답변 대기 중'],
+    ['채용', '3차 선발 탐사대 모집 사전 안내', '탐사대모집과', dayOff(6), 0, ['3차 선발 탐사대 모집 인원은 2차 선발 탐사대의 결원 수와 같습니다.', '모집 인원은 2차 선발 탐사대 출발 이후 확정됩니다.']]
+  ];
+  $('nCount').textContent = N.length;
+  const nums = [128, 127, 126, 125, 124, 0, -1];
+  $('nBody').innerHTML = N.map((n, i) => `<tr><td class="hm">${nums[i]}</td><td class="tl"><button data-n="${i}"><span class="tag">[${n[0]}]</span>${esc(n[1])}</button></td><td class="hm">${esc(n[2])}</td><td>${esc(n[3])}</td><td class="hm">${n[4]}</td></tr><tr class="bd" id="nb${i}" hidden><td colspan="5">${n[5].map(t => `<p>${esc(t)}</p>`).join('')}${n[6] ? `<p class="ans">답변: ${esc(n[6])}</p>` : ''}</td></tr>`).join('');
+}
+$('nBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-n]'); if (!b) return;
+  const r = $('nb' + b.dataset.n); r.hidden = !r.hidden;
+});
+
 /* ---------- routing ---------- */
 const route = () => {
   const r = (location.hash || '#apply').slice(1);
-  let v = ['apply', 'ticket', 'archive'].includes(r) ? r : 'apply';
+  const VIEWS = ['apply', 'ticket', 'archive', 'about', 'notice'];
+  let v = VIEWS.includes(r) ? r : 'apply';
   if (v === 'ticket' && !S.selected) v = 'apply';
-  ['apply', 'ticket', 'archive'].forEach(k => $('v-' + k).hidden = k !== v);
+  VIEWS.forEach(k => $('v-' + k).hidden = k !== v);
+  if (v === 'about') drawAbout();
+  if (v === 'notice') drawNotice();
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.r === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('arcTab').style.opacity = S.arc ? '1' : '.45';
   if (v === 'ticket') drawTicketView();
