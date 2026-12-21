@@ -69,7 +69,7 @@ button{cursor:pointer}
 .bc{font-size:13px;color:var(--sub)}
 .sub h1{font-size:clamp(24px,4.6vw,30px);font-weight:800;margin-top:6px;letter-spacing:-.02em}
 .cont{padding-top:26px;padding-bottom:56px}
-.stp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0 0 30px;padding:0;counter-reset:s}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0 0 30px;padding:0;counter-reset:s}
 .stp li{text-align:center;font-size:13px;color:#9aa1ab;position:relative;padding-top:38px}
 .stp li b{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;border:2px solid #c9ced6;background:#fff;display:grid;place-items:center;font-size:13px;z-index:1}
 .stp li::before{content:"";position:absolute;top:14px;left:-50%;right:50%;border-top:2px solid #c9ced6}
@@ -312,66 +312,8 @@ h4{font-size:16.5px;margin:22px 0 8px}
     </div>
     <div class="tkwrap" id="tkA"></div>
     <div class="note">상단 메뉴에 <b>탑승권 조회</b>가 열렸습니다. 부스 입장 전 진행 요원에게 탑승권을 보여 주십시오. 탑승권은 이 기기·이 브라우저에만 저장되므로 <b>화면 캡처</b>를 권장합니다.</div>
-    <div class="btns"><button class="btn" data-go="4">사전 교육 받기</button></div>
+    <div class="btns"><a class="btn" href="#ticket">탑승권 조회</a></div>
   </div>
-</section>
-
-<style>
-.rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.rule{border-bottom:1px solid var(--line);padding:14px 4px}
-.rule .n{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--pri);padding:1px 8px;border-radius:2px;margin-right:6px}
-.rule h3{display:inline;font-size:16.5px}
-.rule p{margin:6px 0 0}
-.rule .why{font-size:13px;color:var(--sub);margin-top:4px}
-.log{border:1px solid var(--line);background:#f7f8fa;padding:14px 16px;font-size:14.5px;line-height:1.8;min-height:160px}
-.log .t{color:#8a919b;font-variant-numeric:tabular-nums}
-.log .u{color:var(--req);font-weight:600}
-.log .me{background:#fff0f0}
-.idg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:560px){.idg{grid-template-columns:minmax(0,1fr)}}
-#noise{width:150px;aspect-ratio:3/4;display:block;border:1px solid var(--line);background:#ddd}
-.cap{font-size:12.5px;color:var(--sub);margin-top:4px}
-.pw{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);text-align:center}
-.pw th{background:var(--th);padding:9px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
-.pw td{padding:16px;font-size:24px;font-weight:800;border-bottom:1px solid var(--line)}
-.quiz .qq{border-bottom:1px solid var(--line);padding:14px 2px}
-.quiz .qq:first-child{border-top:2px solid var(--ink)}
-.quiz .qq p{margin:0 0 8px;font-weight:600}
-.quiz button.o{display:block;width:100%;text-align:left;background:#fff;border:1px solid #c5cbd4;color:var(--ink);padding:10px 12px;margin:6px 0;min-height:44px;border-radius:2px}
-.quiz button.o.right{border-color:var(--pri);background:var(--hi);font-weight:600}
-.quiz button.o.wrong{border-color:var(--req);color:var(--req)}
-.quiz .fb{font-size:13.5px;min-height:1.2em;color:var(--req)}
-</style>
-<section data-step="4" hidden>
-  <h2 class="tt">탐사대원 사전 안전교육</h2>
-  <p class="small" style="margin:0 0 10px">아래 수칙은 1차 선발 탐사대의 기록을 바탕으로 작성되었으며, 탑승 후 예외 없이 적용됩니다.</p>
-  <ul class="rules" id="rules"></ul>
-
-  <h2 class="tt">[참고] 1차 탐사대 교신 녹취록</h2>
-  <p class="small" style="margin:0 0 8px">DAY 3 · 주파수 142.8 MHz · 녹음 대원 신지원</p>
-  <div class="log" id="log" aria-live="polite"></div>
-  <p class="small" id="logNote" hidden>※ 마지막 교신의 수신 시각은 기록되지 않았습니다. 이 교신은 귀하의 음성 등록보다 먼저 수신되었습니다.</p>
-
-  <h2 class="tt">행성 생명체 식별 정보</h2>
-  <div class="idg">
-    <div><canvas id="noise" width="120" height="160" aria-label="사진 없음"></canvas><div class="cap">사진 확보 실패 (촬영 시도 14회)</div></div>
-    <table class="tbl"><tbody>
-      <tr><th>보행 흔적</th><td>성인 남성과 같은 보폭. 발가락 구분이 없는 매끄러운 타원형. 경계 말뚝 앞에서 끊김.</td></tr>
-      <tr><th>외형</th><td>인간과 닮았으나 관절이 비정상적인 방향으로 꺾여 있음.</td></tr>
-      <tr><th>음성</th><td>대원의 교신 파형을 0.01초 단위로 나눠 다시 재생함. 억양과 숨소리까지 복제함.</td></tr>
-      <tr><th>활동 조건</th><td>일몰 후, 영하의 기온, 짙은 안개. 14.2~18.9 Hz 저주파 잡음 동반.</td></tr>
-      <tr><th>식생</th><td>바람 없이 움직이며 하루 약 15cm 자람. 야간에 군락의 좌표가 바뀜.</td></tr>
-      <tr><th>개체 수</th><td>추정 불가. 행성 전체가 하나의 개체일 가능성 있음.</td></tr>
-    </tbody></table>
-  </div>
-
-  <h2 class="tt">식별 신호(암구호) 지급</h2>
-  <table class="pw"><thead><tr><th>질문</th><th>응답</th></tr></thead><tbody><tr><td id="pwQ">-</td><td id="pwA">-</td></tr></tbody></table>
-  <p class="small">동료의 목소리가 들려도 암구호에 응답하지 못하면 동료가 아닙니다. 암구호는 탑승권에도 기록됩니다.</p>
-
-  <h2 class="tt">교육 이수 확인 평가</h2>
-  <div class="quiz" id="quiz"></div>
-  <div class="btns"><button class="btn" id="finBtn" disabled>교육 이수 완료</button></div>
 </section>
 
 <style>
@@ -386,12 +328,6 @@ h4{font-size:16.5px;margin:22px 0 8px}
 .pop .ft label{display:flex;gap:6px;align-items:center}
 .pop .ft button{background:none;border:0;color:#fff;font-size:14px;padding:6px 4px}
 </style>
-<section data-step="5" hidden>
-  <h2 class="tt">탑승 승인</h2>
-  <div class="res"><p class="big">사전 교육 이수가 확인되었습니다.<br><em>탑승을 승인합니다.</em></p><p class="small">부스 입장 전 탑승권을 진행 요원에게 제시하십시오.</p></div>
-  <div id="doneNotice"></div>
-  <div class="btns"><a class="btn" href="#ticket">탑승권 조회</a><button class="btn ghost" id="replayAlert">긴급 공지 다시 보기</button></div>
-</section>
   </div>
   <div class="pop" id="alert" hidden role="alertdialog" aria-labelledby="alT">
     <div class="w">
@@ -612,6 +548,8 @@ const rnd = n => Math.floor(Math.random() * n);
 
 let S = {submitted:0, selected:false, rcp:'', step:0, agreed:false, policy:'', sig:'', cs:'', party:1, voice:false, ticket:null, edu:false, pw:null, staff:0, arc:false, alertSeen:false};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+if (S.step > 3) S.step = 3;
+const PW = [['테라', '투'], ['안개', '말뚝'], ['이끼', '격벽'], ['심연', '귀환'], ['궤도', '정적'], ['섬광', '저주파']];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* in-app browser warning */
@@ -631,7 +569,7 @@ setInterval(() => { if (Math.random() < .5) glitchUntil = Date.now() + 900; }, 3
 { const f = new Date(Date.now() + 3 * 864e5); $('docTime').textContent = `${f.getFullYear()}.${pad(f.getMonth() + 1)}.${pad(f.getDate())} 03:58`; }
 
 /* step list */
-const STEPS = ['지원 공고', '동의서·설문', '대원 등록', '심사·선정', '사전 교육', '탑승 승인'];
+const STEPS = ['지원 공고', '동의서·설문', '대원 등록', '심사·선정'];
 const drawSteps = () => {
   $('stepList').innerHTML = STEPS.map((s, i) => `<li class="${i < S.step ? 'done' : i === S.step ? 'on' : ''}"><b>${i < S.step ? '✓' : i + 1}</b>${s}</li>`).join('');
 };
@@ -642,8 +580,6 @@ const show = n => {
   drawSteps();
   if (n === 1) sizeSig();
   if (n === 3) drawJudge();
-  if (n === 4) startEdu();
-  if (n === 5) drawDone();
   window.scrollTo(0, 0);
 };
 document.addEventListener('click', e => {
@@ -810,6 +746,7 @@ const JUDGE = [
 let judgeTimer = null;
 function selectNow() {
   S.selected = true;
+  if (!S.pw) S.pw = PW[rnd(PW.length)];
   if (!S.ticket) {
     const d = new Date();
     S.ticket = { no: '2-' + String(rnd(900) + 100), gate: '에어록 ' + 'ABC'[rnd(3)], issued: `${d.getMonth() + 1}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
@@ -825,7 +762,7 @@ function drawJudge() {
     const el = Date.now() - S.submitted;
     if (!S.selected && el >= total) selectNow();
     $('waitBox').hidden = S.selected; $('selBox').hidden = !S.selected;
-    if (S.selected) { $('tkA').innerHTML = ticketHTML(); clearInterval(judgeTimer); drawSteps(); return; }
+    if (S.selected) { $('tkA').innerHTML = ticketHTML(); clearInterval(judgeTimer); drawSteps(); if (!S.alertSeen) setTimeout(openAlert, 2600); return; }
     const left = Math.max(0, Math.ceil((total - el) / 1000));
     $('cd').textContent = `${pad(Math.floor(left / 60))}:${pad(left % 60)}`;
     const k = Math.min(JUDGE.length, 1 + Math.floor(el / total * JUDGE.length));
@@ -856,8 +793,7 @@ function ticketHTML() {
       <tr><th>동행 대원</th><td>${esc(S.party)}명</td></tr>
       <tr><th>탑승 게이트</th><td>${esc(S.ticket.gate)}</td></tr>
       <tr><th>발급 일시</th><td>${esc(S.ticket.issued)}</td></tr>
-      <tr><th>사전 교육</th><td>${S.edu ? '이수' : '미이수'}</td></tr>
-      <tr><th>암구호</th><td>${S.pw ? esc(S.pw[0] + ' / ' + S.pw[1]) : '교육 이수 후 지급'}</td></tr>
+      <tr><th>암구호</th><td>${S.pw ? esc(S.pw[0] + ' / ' + S.pw[1]) : '-'}</td></tr>
       <tr><th>귀환 예정일</th><td>미정</td></tr>
     </tbody></table>
     <p class="tk-p">위 사람은 테라-II 2차 선발 탐사대 대원으로 선정되었음을 증명합니다.</p>
@@ -874,7 +810,7 @@ function drawTicketView() {
   $('tkB').innerHTML = ticketHTML(); $('tkEmpty').hidden = has; $('staffBox').hidden = !has || !!S.staff;
   const st = status();
   $('tkStatus').innerHTML = !has ? '' :
-    st === 'wait' ? (S.edu ? '상태: <b>탑승 대기</b> · 사전 교육 이수 완료' : '상태: <b>탑승 대기</b> · 부스 입장 전 <a href="#apply" style="color:var(--pri2)">사전 교육</a>을 이수해 주십시오.') :
+    st === 'wait' ? '상태: <b>탑승 대기</b> · 부스 입장 전 진행 요원의 확인을 받으십시오.' :
     st === 'ok' ? '상태: <b>탑승 확인 완료</b> · 임무 수행 중' :
     `상태: <b>교신 두절</b> · 잔류 인원: 최지웅, 홍주찬, 신지원, ${esc(S.cs)}`;
 }
@@ -888,99 +824,13 @@ $('freqBtn').addEventListener('click', () => {
   else $('freqMsg').textContent = v ? `${v} MHz · 수신되는 신호가 없습니다.` : '';
 });
 
-/* ---------- step 4: education ---------- */
-const RULES = [
-  ['교신 수칙', '동료의 목소리가 들려도 즉시 응답하지 마십시오. 먼저 암구호를 요구하십시오.', 'DAY 3 01:12 · 대원 음성 복제 확인'],
-  ['에어록 수칙', '어떤 경우에도 수동 레버, 격벽, 기지 장비에 손대지 마십시오.', 'DAY 3 02:30 · 대원 1명 에어록 개방 후 실종'],
-  ['생명체 대응 수칙', '인간형 실루엣에게 먼저 다가가거나 접촉하지 마십시오. 공격하지 마십시오.', 'DAY 3 03:58 · 통제실 유리벽 접촉 관측'],
-  ['이동 수칙', '기지 안에서 뛰지 마십시오. 대열에서 벗어나지 마십시오.', 'DAY 2 18:10 · 경계 말뚝 앞에서 끊긴 보행 흔적'],
-  ['광원 통제 수칙', '개인 광원(휴대폰 조명과 화면)을 끄십시오. 기록 장비로 촬영하지 마십시오.', 'DAY 2 21:45 · 관측 장비로 유입된 노이즈'],
-  ['긴급 귀환 절차', '임무 수행이 불가능하다고 판단되면 “LK-09 귀환”을 외치십시오. 즉시 회수 요원이 투입됩니다.', '1차 탐사대는 이 절차를 사용하지 못했습니다.']
-];
-$('rules').innerHTML = RULES.map((r, i) => `<li class="rule"><span class="n">수칙 ${i + 1}</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="why">근거: ${r[2]}</div></li>`).join('');
-
-const PW = [['테라', '투'], ['안개', '말뚝'], ['이끼', '격벽'], ['심연', '귀환'], ['궤도', '정적'], ['섬광', '저주파']];
-let eduStarted = false;
-function startEdu() {
-  if (!S.pw) { S.pw = PW[rnd(PW.length)]; save(); }
-  $('pwQ').textContent = S.pw[0]; $('pwA').textContent = S.pw[1];
-  if (eduStarted) return; eduStarted = true;
-  typeLog();
-  drawNoise();
-}
-async function typeLog() {
-  const L = [
-    ['01:12:04', '홍주찬', '외곽 감시 카메라 3번 구역, 안개 너머로 사람 그림자 같은 게 서 있다. 이승준, 지금 막사 밖에 나가 있나?'],
-    ['01:12:11', '이승준', '아닙니다, 부대장님. 저는 지금 중앙 콘솔 옆에서 산소 탱크 점검 중입니다. 밖에는 아무도 없습니다.'],
-    ['01:12:19', '미확인 채널', '“아닙니다, 부대장님. 저는 지금 중앙 콘솔 옆에서 산소 탱크 점검 중입니다. 밖에는 아무도 없습니다.”'],
-    ['01:12:24', '최지웅', '방금 뭐야? 이승준, 네 목소리랑 숨소리까지 똑같잖아. 당장 외부 주파수 차단해!'],
-    ['01:12:31', '미확인 채널', '“밖에… 아무도… 없습니다. 문… 열어… 주세요. 부대장님.”'],
-    ['--:--:--', '미확인 채널', `“저는 ${S.cs || '■■■'}입니다. 문을 열지 마십시오.”`]
-  ];
-  const box = $('log'); box.innerHTML = '';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (let i = 0; i < L.length; i++) {
-    const [t, who, msg] = L[i];
-    const d = document.createElement('div');
-    const last = i === L.length - 1;
-    d.innerHTML = `<span class="t">${t}</span> <span class="${who === '미확인 채널' ? 'u' : ''}">[${esc(who)}]</span> <span class="${last ? 'me' : ''}"></span>`;
-    box.appendChild(d);
-    const tgt = d.lastElementChild;
-    if (reduce) tgt.textContent = msg;
-    else for (let k = 1; k <= msg.length; k++) { tgt.textContent = msg.slice(0, k); await sleep(who === '미확인 채널' ? 55 : 22); }
-    await sleep(last ? 0 : 500);
-    if (i === L.length - 2) await sleep(1600);
-  }
-  $('logNote').hidden = false;
-}
-function drawNoise() {
-  const c = $('noise'), x = c.getContext('2d'), img = x.createImageData(c.width, c.height);
-  let frame = 0;
-  const go = () => {
-    for (let i = 0; i < img.data.length; i += 4) {
-      const px = (i / 4) % c.width, py = Math.floor(i / 4 / c.width);
-      const dx = (px - 60) / 22, dy = (py - 70) / 52;
-      const fig = frame % 90 < 6 && (dx * dx + dy * dy < 1 || (Math.abs(px - 60) < 7 && py > 20 && py < 36));
-      const v = fig ? rnd(40) + 30 : rnd(80) + 150;
-      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
-    }
-    x.putImageData(img, 0, 0); frame++;
-    if (!document.hidden && !$('v-apply').hidden && S.step === 4) setTimeout(go, 90);
-  };
-  go();
-}
-
-const QUIZ = [
-  ['어둠 속에서 동료의 목소리가 문을 열어 달라고 한다. 올바른 행동은?', ['문을 열어 준다', '목소리를 듣고 본인인지 판단한다', '응답하지 않고 암구호를 요구한다'], 2],
-  ['기지 전력이 끊기고 에어록 쪽에서 내 이름을 부른다. 수동 레버는?', ['상황을 보고 판단한다', '어떤 경우에도 만지지 않는다', '동료와 함께라면 열 수 있다'], 1],
-  ['동료가 암구호에 답하지 못했다. 그는 누구인가?', ['긴장한 동료', '동료가 아니다', '기억을 잃은 동료'], 1]
-];
-const qOk = QUIZ.map(() => false);
-$('quiz').innerHTML = QUIZ.map((q, i) => `<div class="qq"><p>${i + 1}. ${q[0]}</p>${q[1].map((o, j) => `<button class="o" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="qf${i}"></div></div>`).join('');
-$('quiz').addEventListener('click', e => {
-  const b = e.target.closest('button.o'); if (!b) return;
-  const i = Number(b.dataset.q), j = Number(b.dataset.o);
-  b.parentElement.querySelectorAll('button.o').forEach(x => x.classList.remove('right', 'wrong'));
-  if (j === QUIZ[i][2]) { b.classList.add('right'); qOk[i] = true; $('qf' + i).textContent = ''; }
-  else { b.classList.add('wrong'); qOk[i] = false; $('qf' + i).textContent = '오답. 1차 탐사대 이승준 대원도 같은 답을 골랐습니다.'; }
-  $('finBtn').disabled = !qOk.every(Boolean);
-});
-$('finBtn').addEventListener('click', () => { S.edu = true; save(); show(5); });
-// 교육 단계로 넘어가기 전 선정 필수
-document.addEventListener('click', e => { const g = e.target.closest('[data-go="4"]'); if (g && !S.selected) { e.stopImmediatePropagation(); } }, true);
-
-/* ---------- step 5 ---------- */
-function drawDone() {
-  $('doneNotice').innerHTML = `<div class="tkwrap">${ticketHTML()}</div>`;
-  if (!S.alertSeen) setTimeout(openAlert, 2600);
-}
+/* ---------- selection notice ---------- */
 function openAlert() {
   $('alNames').textContent = `잔류 인원: 최지웅, 홍주찬, 신지원, ${S.cs}`;
   $('alert').hidden = false; S.alertSeen = true; save();
   if (audio) burst();
 }
 $('alClose').addEventListener('click', () => $('alert').hidden = true);
-$('replayAlert').addEventListener('click', openAlert);
 
 /* ---------- archive ---------- */
 const R = n => `<span class="red">${'■'.repeat(n)}</span>`;
