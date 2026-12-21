@@ -464,7 +464,7 @@ footer{border-top:1px solid var(--line);color:#5d5a54;font-size:12.5px;padding:1
 const STAFF_CODE = '1428';      // 진행 요원 확인 코드 (부스 운영 전에 바꾸세요)
 const ARCHIVE_FREQ = '142.8';   // 기록 열람 주파수
 const LOST_AFTER_MIN = 25;      // 탑승 확인 후 몇 분 뒤 '교신 두절'로 바뀔지
-const SELECT_DELAY_MIN = 3;    // 지원서 제출 후 선정 통보까지 걸리는 시간(분)
+const SELECT_DELAY_SEC = 30;   // 지원서 제출 후 선정 통보까지 걸리는 시간(초)
 const KEY = 'lk09-terra2-v1';
 
 const $ = id => document.getElementById(id);
@@ -682,7 +682,7 @@ function selectNow() {
 function drawJudge() {
   $('rcpNo').textContent = '접수번호 ' + S.rcp;
   clearInterval(judgeTimer);
-  const total = SELECT_DELAY_MIN * 60000;
+  const total = SELECT_DELAY_SEC * 1000;
   const upd = () => {
     const el = Date.now() - S.submitted;
     if (!S.selected && el >= total) selectNow();
@@ -695,7 +695,7 @@ function drawJudge() {
   };
   upd(); judgeTimer = setInterval(upd, 1000);
 }
-if (S.submitted && !S.selected && Date.now() - S.submitted >= SELECT_DELAY_MIN * 60000) selectNow();
+if (S.submitted && !S.selected && Date.now() - S.submitted >= SELECT_DELAY_SEC * 1000) selectNow();
 if (S.selected) $('tkTab').hidden = false;
 if (S.cs) { $('cs').value = S.cs; $('party').value = String(S.party); $('cs').disabled = true; $('party').disabled = true; $('regBtn').disabled = true; $('scan').hidden = false; $('scan').innerHTML = '<div>&gt; 대조 결과: 동일인. 등록을 계속합니다.</div>'; showVoice(); }
 
