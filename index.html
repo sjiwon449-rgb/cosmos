@@ -546,6 +546,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const pad = n => String(n).padStart(2, '0');
 const rnd = n => Math.floor(Math.random() * n);
 
+if (location.hash === '#reset') {   // 이 기기의 기록 초기화
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  history.replaceState(null, '', location.pathname + '#apply');
+}
 let S = {submitted:0, selected:false, rcp:'', step:0, agreed:false, policy:'', sig:'', cs:'', party:1, voice:false, ticket:null, edu:false, pw:null, staff:0, arc:false, alertSeen:false};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 if (S.step > 3) S.step = 3;
@@ -947,7 +951,10 @@ const route = () => {
   if (v === 'apply') show(S.step);
   window.scrollTo(0, 0);
 };
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#reset') { try { localStorage.removeItem(KEY); } catch (e) {} location.replace(location.pathname + '#apply'); location.reload(); return; }
+  route();
+});
 setInterval(() => { if (!$('v-ticket').hidden && S.staff) drawTicketView(); }, 30000);
 route();
 }

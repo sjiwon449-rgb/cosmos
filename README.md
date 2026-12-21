@@ -8,6 +8,10 @@
 - `ARCHIVE_FREQ` — 기록 열람 주파수 (기본 `142.8`)
 - `LOST_AFTER_MIN` — 탑승 확인 후 '교신 두절'로 바뀌는 시간(분)
 
+## 테스트용 초기화
+주소 뒤에 `#reset`을 붙여 열면 그 기기의 기록이 지워지고 처음부터 다시 시작한다.
+https://sjiwon449-rgb.github.io/cosmos/#reset
+
 ## 배포
 Settings → Pages → Source: Deploy from a branch → Branch `main` / `(root)` → Save
 주소: https://sjiwon449-rgb.github.io/cosmos/
