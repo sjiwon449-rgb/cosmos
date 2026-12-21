@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>테라-II 2차 선발 탐사대 탑승 절차</title>
-<meta name="description" content="NASA 심우주탐사국 테라-II 2차 선발 탐사대 탑승 절차. 학교 축제 귀신의 집 부스용 픽션 사이트입니다.">
-<meta name="theme-color" content="#0b0c0e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>테라-II 2차 선발 탐사대 모집</title>
+<meta name="description" content="테라-II 2차 선발 탐사대 대원 모집 · 학교 축제 귀신의 집 부스용 픽션 사이트">
+<meta name="theme-color" content="#0b3d91">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0b0c0e;--bg2:#121418;--line:#262a31;--ink:#dcd8cd;--dim:#8d8a81;--paper:#e8e5dc;--pink:#17171a;--pdim:#5d5a54;--red:#c4372b;--red2:#ff5a4a;--fog:#9fb3b0}
+:root{color-scheme:light;--pri:#0b3d91;--pri2:#1a5fd0;--ink:#1e2329;--sub:#5f6670;--line:#d7dbe2;--th:#f3f5f8;--hi:#eef4ff;--req:#d6001c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+a{color:inherit}
 button,input,select{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,438 +24,477 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.band{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:8px 18px;border-bottom:1px solid var(--line)}
-.band b{color:var(--red2);font-weight:600}
-.band .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.2}}
-.tabs{display:flex;gap:4px;max-width:860px;margin:0 auto;padding:0 12px}
-.tabs a{flex:1;text-align:center;padding:12px 6px;color:var(--dim);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
-.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
-.tabs a.lock{flex:.7}
-#snd{background:none;border:1px solid var(--line);color:var(--dim);border-radius:4px;padding:4px 9px;font-size:12px}
-#snd[aria-pressed=true]{color:var(--red2);border-color:var(--red)}
-.inapp{background:#2a1512;color:#ffb3a8;font-size:14px;padding:10px 18px;text-align:center}
+.util{background:#f5f6f8;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px}
+.util .r{display:flex;gap:12px;align-items:center;white-space:nowrap}
+#snd{background:none;border:0;color:var(--sub);font-size:13px;padding:6px 0}
+#snd[aria-pressed=true]{color:var(--pri2);font-weight:600}
+.util .site{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.util .site{display:none}.util .wrap{justify-content:flex-end}}
+.hd{border-bottom:1px solid var(--line);background:#fff}
+.hd .wrap{display:flex;align-items:center;gap:12px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo small{display:block;font-size:11.5px;color:var(--sub);letter-spacing:.02em}
+.logo b{display:block;font-size:19px;color:var(--pri);font-weight:800;letter-spacing:-.02em}
+.gnb{background:var(--pri)}
+.tabs{display:flex;max-width:1000px;margin:0 auto;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+.tabs a,.tabs span{flex:none;color:#fff;text-decoration:none;padding:13px 16px;font-weight:600;font-size:15.5px;opacity:.85}
+.tabs span{opacity:.45}
+.tabs a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 #fff}
+.inapp{background:#fff4e5;color:#8a4b00;font-size:14px;padding:10px 16px;text-align:center;border-bottom:1px solid #f0d2a8}
 </style>
-<header class="top">
-  <div class="band">
-    <span><span class="dot"></span>기지 상태 <b>비상 통신망 가동</b></span>
-    <span class="mono" id="clock">--:--:--</span>
-    <button id="snd" aria-pressed="false">무전 수신</button>
-  </div>
-  <nav class="tabs">
-    <a href="#apply" data-r="apply">탑승 절차</a>
-    <a href="#ticket" data-r="ticket" id="tkTab" hidden>내 탑승권</a>
-    <a href="#archive" data-r="archive" class="lock" id="arcTab">기록 열람</a>
-  </nav>
-</header>
-<div class="inapp" id="inapp" hidden>카카오톡·인스타그램 안에서 열면 탑승권이 사라질 수 있습니다. 오른쪽 위 메뉴에서 <b>Safari / Chrome으로 열기</b>를 눌러 주세요.</div>
+<div class="util"><div class="wrap">
+  <span class="site">이 누리집은 테라-II 2차 선발 탐사대 모집 누리집입니다.</span>
+  <span class="r"><span>접속 시각 <span id="clock">--:--:--</span></span><button id="snd" aria-pressed="false">음성지원</button></span>
+</div></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#apply">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#0b3d91"/><circle cx="21" cy="21" r="8" fill="#fff"/><ellipse cx="21" cy="21" rx="17" ry="6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-24 21 21)"/><circle cx="35" cy="14" r="2.2" fill="#fff"/></svg>
+    <span><small>NASA 심우주탐사국</small><b>테라-II 탐사대 모집</b></span>
+  </a>
+</div></header>
+<nav class="gnb"><div class="tabs">
+  <span>기관소개</span>
+  <a href="#apply" data-r="apply">탐사대 지원</a>
+  <a href="#ticket" data-r="ticket" id="tkTab" hidden>탑승권 조회</a>
+  <a href="#archive" data-r="archive" id="arcTab">자료실</a>
+  <span>알림마당</span>
+</div></nav>
+<div class="inapp" id="inapp" hidden>카카오톡·인스타그램 앱 안에서 열면 탑승권이 저장되지 않을 수 있습니다. 메뉴에서 <b>다른 브라우저로 열기</b>(Safari·Chrome)를 선택해 주세요.</div>
 
-<!-- ============ 탑승 절차 ============ -->
+<style>
+.sub{background:#f1f4f9;border-bottom:1px solid var(--line)}
+.sub .wrap{padding-top:22px;padding-bottom:20px}
+.bc{font-size:13px;color:var(--sub)}
+.sub h1{font-size:clamp(24px,4.6vw,30px);font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.cont{padding-top:26px;padding-bottom:56px}
+.stp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0 0 30px;padding:0;counter-reset:s}
+.stp li{text-align:center;font-size:13px;color:#9aa1ab;position:relative;padding-top:38px}
+.stp li b{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;border:2px solid #c9ced6;background:#fff;display:grid;place-items:center;font-size:13px;z-index:1}
+.stp li::before{content:"";position:absolute;top:14px;left:-50%;right:50%;border-top:2px solid #c9ced6}
+.stp li:first-child::before{display:none}
+.stp li.done{color:var(--sub)}
+.stp li.done b{border-color:var(--pri);background:var(--pri);color:#fff}
+.stp li.done::before,.stp li.on::before{border-color:var(--pri)}
+.stp li.on{color:var(--pri);font-weight:700}
+.stp li.on b{border-color:var(--pri);color:var(--pri)}
+@media(max-width:560px){.stp li{font-size:11px;letter-spacing:-.04em}}
+h2.tt{font-size:21px;font-weight:800;padding-left:12px;border-left:4px solid var(--pri);margin:34px 0 12px;letter-spacing:-.02em}
+h2.tt:first-child{margin-top:0}
+h4{font-size:16.5px;margin:22px 0 8px}
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--th);font-weight:600;width:30%;white-space:nowrap}
+@media(max-width:520px){.tbl th{white-space:normal;width:34%}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:3px;padding:0 28px;min-height:48px;font-weight:600;font-size:16px;text-decoration:none}
+.btn:disabled{background:#c5cbd4;border-color:#c5cbd4;color:#fff;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#aab1bc}
+.note{background:#f7f8fa;border:1px solid var(--line);padding:14px 16px;font-size:14.5px;color:#444;margin-top:14px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+.small{font-size:13.5px;color:var(--sub)}
+.req{color:var(--req)}
+</style>
 <main id="v-apply">
+  <div class="sub"><div class="wrap">
+    <div class="bc">홈 &gt; 탐사대 모집 &gt; 2차 선발 탐사대 지원</div>
+    <h1>2차 선발 탐사대 지원</h1>
+  </div></div>
+  <div class="wrap cont">
+  <ol class="stp" id="stepList"></ol>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 30px}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:22px}}
-.docno{font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:14px}
-.stamp{display:inline-block;border:2px solid var(--red);color:var(--red2);padding:2px 10px;font-weight:700;font-size:13px;transform:rotate(-3deg);letter-spacing:.02em}
-.hero h1{font-size:clamp(30px,6vw,46px);font-weight:900;margin:12px 0 14px}
-.hero p{color:#bdb9ae;margin:0 0 10px;max-width:34em}
-.lead{font-size:18px;color:var(--ink)!important}
-.art{width:100%;height:auto;display:block;border:1px solid var(--line);background:#07080a}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 26px}
-@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.facts div{padding:14px 12px;border-right:1px solid var(--line)}
-.facts div:last-child{border:0}
-.facts b{display:block;font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--ink);font-weight:600}
-.facts span{font-size:13px;color:var(--dim)}
-.facts .warn b{color:var(--red2)}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none;font-size:13.5px}
-.steps li{padding:6px 11px;border:1px solid var(--line);color:var(--dim);border-radius:3px}
-.steps li.on{border-color:var(--red);color:var(--ink)}
-.steps li.done{color:#6f8f86;border-color:#2c3b37}
-.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:4px;padding:14px 22px;font-weight:700;font-size:16px;min-height:48px}
-.btn:disabled{background:#3a2a28;color:#8d7570;cursor:not-allowed}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
-.small{font-size:13px;color:var(--dim)}
+.bv{border-top:2px solid var(--ink)}
+.bv-h{padding:16px 4px;border-bottom:1px solid var(--line)}
+.bv-h h3{font-size:clamp(18px,3.6vw,21px);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;color:var(--sub)}
+.meta b{font-weight:500;color:#333;margin-left:4px}
+.bv-b{padding:22px 4px 10px}
+.bv-b > p{margin:0 0 12px}
+.fig{margin:18px 0 6px}
+.fig svg{width:100%;max-width:640px;height:auto;display:block;border:1px solid var(--line)}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.file{display:flex;flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fafbfc;padding:12px 4px;font-size:14px}
+.file b{font-weight:600}
+.file span{color:var(--sub)}
+.file a{color:var(--pri2)}
 </style>
-<section class="wrap" data-step="0">
-  <div class="hero">
-    <div>
-      <div class="docno mono"><span>문서번호 LK09-TERRA2-201</span><span>발신 NASA 심우주탐사국</span><span id="docTime"></span></div>
-      <span class="stamp">1급 기밀</span>
-      <h1>2차 선발 탐사대<br>지원 접수</h1>
-      <p class="lead">제2지구 <b>테라-II</b>로 향할 2차 선발 탐사대 지원을 받습니다.</p>
-      <p>1차 선발 탐사대(LK-09)는 착륙 후 72시간 동안 정상 임무를 수행하였으며, 현재 기지는 비상 통신망으로 운용 중입니다. 2차 탐사대는 1차 탐사대의 임무를 인계받습니다.</p>
-      <p>지원자는 동의서와 설문을 모두 제출한 뒤 심사를 기다려야 합니다. 선정된 대원에게만 탑승권이 발급됩니다.</p><p class="small">본 공고는 귀하가 열람하기 전에 작성되었습니다.</p>
+<section data-step="0">
+  <article class="bv">
+    <div class="bv-h">
+      <h3>[모집] 테라-II 2차 선발 탐사대 대원 모집 공고</h3>
+      <ul class="meta"><li>작성자<b>탐사대모집과</b></li><li>등록일<b id="docTime"></b></li><li>조회수<b>4</b></li></ul>
     </div>
-    <svg class="art" viewBox="0 0 400 320" role="img" aria-label="안개 낀 테라-II 지표. 발가락이 없는 타원형 발자국이 경계 말뚝 앞까지 이어지다 끊겨 있다.">
-      <defs>
-        <radialGradient id="g1" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#1d2a28"/><stop offset="1" stop-color="#07080a"/></radialGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb3b0" stop-opacity="0"/><stop offset=".5" stop-color="#9fb3b0" stop-opacity=".22"/><stop offset="1" stop-color="#9fb3b0" stop-opacity="0"/></linearGradient>
-      </defs>
-      <rect width="400" height="320" fill="url(#g1)"/>
-      <g fill="#cfd8d6" opacity=".55"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="58" r=".8"/><circle cx="210" cy="22" r="1.1"/><circle cx="300" cy="46" r=".7"/><circle cx="360" cy="18" r="1"/><circle cx="80" cy="90" r=".6"/><circle cx="260" cy="88" r=".8"/></g>
-      <circle cx="318" cy="64" r="22" fill="none" stroke="#3b4a48" stroke-width="1"/>
-      <circle cx="318" cy="64" r="22" fill="#141a1a" opacity=".8"/>
-      <path d="M0 170 Q200 128 400 170 L400 320 L0 320Z" fill="#101614"/>
-      <path d="M0 170 Q200 128 400 170" fill="none" stroke="#2f403c" stroke-width="1"/>
-      <g fill="#1f3a33"><path d="M10 176 q8-22 16 0z"/><path d="M30 178 q6-16 12 0z"/><path d="M350 170 q9-26 18 0z"/><path d="M372 174 q6-14 12 0z"/><path d="M60 182 q5-12 10 0z"/></g>
-      <g stroke="#1f3a33" stroke-width="1.2" fill="none"><path d="M0 230 q40-14 70-2 t70 6"/><path d="M330 240 q30-16 70-6"/></g>
-      <g id="base"><rect x="56" y="150" width="34" height="14" rx="3" fill="#1b2221"/><path d="M60 150 q13-14 26 0z" fill="#232c2b"/><rect x="66" y="155" width="4" height="3" fill="#c4372b"><animate attributeName="opacity" values="1;.15;1" dur="1.6s" repeatCount="indefinite"/></rect></g>
-      <g fill="#050606" opacity=".9">
-        <ellipse cx="238" cy="160" rx="3" ry="1.6"/><ellipse cx="226" cy="166" rx="3.4" ry="1.8"/>
-        <ellipse cx="240" cy="174" rx="4" ry="2.1"/><ellipse cx="222" cy="184" rx="4.6" ry="2.4"/>
-        <ellipse cx="242" cy="196" rx="5.4" ry="2.8"/><ellipse cx="218" cy="210" rx="6.2" ry="3.2"/>
-        <ellipse cx="244" cy="226" rx="7.2" ry="3.7"/><ellipse cx="214" cy="245" rx="8.4" ry="4.3"/>
-        <ellipse cx="246" cy="266" rx="9.6" ry="4.9"/>
-      </g>
-      <rect x="226" y="270" width="4" height="40" fill="#6b6457"/><rect x="222" y="270" width="12" height="4" fill="#c4372b"/>
-      <text x="236" y="300" fill="#8d8a81" font-size="9" font-family="IBM Plex Mono,monospace">경계 표식</text>
-      <rect y="140" width="400" height="80" fill="url(#g2)"><animate attributeName="x" values="-30;30;-30" dur="18s" repeatCount="indefinite"/></rect>
-      <rect y="200" width="400" height="70" fill="url(#g2)" opacity=".7"><animate attributeName="x" values="40;-40;40" dur="23s" repeatCount="indefinite"/></rect>
-      <text x="14" y="308" fill="#5d5a54" font-size="9" font-family="IBM Plex Mono,monospace">DAY 2 18:10 · 기지 북쪽 능선</text>
-    </svg>
-  </div>
-  <div class="facts">
-    <div><b>99.4%</b><span>지구 표준 대기 일치</span></div>
-    <div><b>0.98G</b><span>표면 중력</span></div>
-    <div><b>19.4°C</b><span>주간 평균 기온</span></div>
-    <div class="warn"><b id="since">--</b><span>1차 탐사대 마지막 교신 이후</span></div>
-  </div>
-  <p class="small" style="margin:0 0 10px">선정까지 아래 절차를 거칩니다.</p>
-  <ol class="steps" id="stepList"></ol>
-  <button class="btn" data-go="1">지원하기</button>
-  <p class="small" style="margin-top:12px">작성한 내용은 이 기기에만 저장됩니다. 부스 방문 전에 미리 지원해 두고, 선정 후 열리는 <b>내 탑승권</b> 탭을 당일 보여 주세요.</p>
+    <div class="bv-b">
+      <p>제2지구 테라-II 관측 기지의 운영을 이어 갈 2차 선발 탐사대 대원을 다음과 같이 모집합니다. 1차 선발 탐사대(LK-09)는 착륙 후 72시간 동안 정상적으로 임무를 수행하였습니다.</p>
+      <h4>1. 모집 개요</h4>
+      <table class="tbl"><tbody>
+        <tr><th>모집 분야</th><td>테라-II 관측 기지 운영 대원</td></tr>
+        <tr><th>모집 인원</th><td>3명 (1차 선발 탐사대 결원 충원)</td></tr>
+        <tr><th>근무지</th><td>제2지구 테라-II 관측 기지</td></tr>
+        <tr><th>근무 기간</th><td>착륙일부터 귀환 시까지</td></tr>
+        <tr><th>선발 방법</th><td>동의서·설문 제출 후 서류 심사, 결과는 개별 통보</td></tr>
+      </tbody></table>
+      <h4>2. 현지 환경</h4>
+      <table class="tbl"><tbody>
+        <tr><th>대기 조성</th><td>질소 77.8%, 산소 21.1% (지구 표준 대기와 99.4% 일치)</td></tr>
+        <tr><th>표면 중력</th><td>0.98G</td></tr>
+        <tr><th>기온</th><td>주간 19.4°C / 야간 -2.1°C</td></tr>
+        <tr><th>기지 상태</th><td>비상 통신망 가동 중 (1차 탐사대 마지막 교신 후 <b id="since">-</b> 경과)</td></tr>
+      </tbody></table>
+      <figure class="fig">
+        <svg viewBox="0 0 640 300" role="img" aria-label="안개 낀 테라-II 지표. 발가락이 없는 타원형 발자국이 경계 말뚝 앞에서 끊겨 있다.">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa7ab"/><stop offset="1" stop-color="#c9d0cf"/></linearGradient>
+          <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#sky)"/>
+          <path d="M0 150 Q320 120 640 150 L640 300 L0 300Z" fill="#5d6b5f"/>
+          <g fill="#4a5a4c"><path d="M20 156 q10-26 20 0z"/><path d="M46 158 q7-18 14 0z"/><path d="M560 150 q11-30 22 0z"/><path d="M590 154 q7-16 14 0z"/></g>
+          <g><rect x="90" y="130" width="46" height="18" rx="3" fill="#7d8583"/><path d="M95 130 q18-18 36 0z" fill="#8d9593"/></g>
+          <g fill="#2f3830"><ellipse cx="372" cy="156" rx="4" ry="2"/><ellipse cx="356" cy="164" rx="4.6" ry="2.3"/><ellipse cx="376" cy="176" rx="5.4" ry="2.7"/><ellipse cx="352" cy="190" rx="6.3" ry="3.1"/><ellipse cx="380" cy="206" rx="7.3" ry="3.6"/><ellipse cx="348" cy="224" rx="8.5" ry="4.2"/><ellipse cx="384" cy="246" rx="9.8" ry="4.8"/></g>
+          <rect x="360" y="252" width="5" height="44" fill="#6b5a3a"/><rect x="355" y="252" width="15" height="5" fill="#b33"/>
+          <rect y="120" width="640" height="90" fill="url(#fg)"/><rect y="180" width="640" height="80" fill="url(#fg)" opacity=".7"/>
+        </svg>
+        <figcaption>[사진] 테라-II 관측 기지 북쪽 능선 (DAY 2 18:10 촬영)</figcaption>
+      </figure>
+      <h4>3. 유의사항</h4>
+      <div class="note" style="margin-top:0"><ul>
+        <li>지원 내용은 지원자가 사용한 기기·브라우저에만 저장됩니다.</li>
+        <li>심사 결과 선정된 지원자에 한하여 <b>탑승권 조회</b> 메뉴가 열립니다.</li>
+        <li>부스 입장 전 진행 요원에게 탑승권을 제시하여야 합니다.</li>
+        <li>야간에 본 기관 명의로 걸려 오는 전화에는 응답하지 마십시오.</li>
+      </ul></div>
+    </div>
+    <div class="file"><b>첨부파일</b><a href="#archive">LK09_현장기록지.pdf</a><span>(열람 권한 필요)</span></div>
+  </article>
+  <div class="btns"><button class="btn" data-go="1">지원하기</button></div>
 </section>
 
 <style>
-.doc{background:var(--paper);color:var(--pink);border-radius:2px;padding:26px 22px;margin:26px 0;position:relative;box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.5)}
-.doc .docno{color:var(--pdim)}
-.doc h2{font-size:clamp(24px,4.6vw,32px);margin:6px 0 8px}
-.doc h3{font-size:18px;margin:22px 0 8px}
-.doc p{margin:0 0 10px}
-.doc .small{color:var(--pdim)}
-.doc .stamp{position:absolute;right:18px;top:18px;color:var(--red);border-color:var(--red)}
-.terms{height:340px;overflow-y:auto;border:1px solid #c9c4b7;background:#f3f1ea;padding:16px 16px 6px;font-size:14.5px;line-height:1.7}
-.terms h4{font-size:15px;margin:18px 0 6px;font-family:"Noto Serif KR",serif}
-.terms h4:first-child{margin-top:0}
-.terms ol{padding-left:0;list-style:none;margin:0 0 6px}
-.terms li{margin:0 0 7px}
-.terms li b{font-weight:700}
-.terms .end{color:var(--pdim);font-size:12.5px;text-align:center;padding:14px 0 8px}
-.all{display:flex;gap:12px;align-items:center;margin:14px 0 6px;padding:14px;border:2px solid var(--pink);font-weight:700}
-.all input,.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
-.chk{display:flex;gap:10px;align-items:center;padding:7px 2px;font-size:14.5px}
-.hint{font-size:13px;color:var(--red);margin:4px 0 0}
-.q{border-top:1px solid #cfcabd;padding:14px 0}
+.terms{height:300px;overflow-y:auto;border:1px solid var(--line);background:#fafbfc;padding:16px;font-size:14px;line-height:1.75;color:#333}
+.terms h5{font-size:14.5px;margin:18px 0 6px;color:var(--ink)}
+.terms h5:first-child{margin-top:0}
+.terms ol{list-style:none;padding:0;margin:0}
+.terms li{margin:0 0 6px}
+.terms p{margin:0 0 8px}
+.terms .end{text-align:center;color:#999;font-size:12.5px;padding:10px 0 4px}
+.all{display:flex;gap:10px;align-items:center;margin-top:14px;padding:14px 16px;background:var(--hi);border:1px solid #c9d8f5;font-weight:700}
+.all input,.chk input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px}
+.hint{font-size:13px;color:var(--req);margin:6px 0 0}
+.q{border-bottom:1px solid var(--line);padding:14px 2px}
+.q:first-child{border-top:2px solid var(--ink)}
 .q p{margin:0 0 8px;font-weight:500}
-.yn{display:flex;gap:8px}
-.yn label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #b9b3a5;padding:10px;min-height:44px;cursor:pointer}
-.yn input{accent-color:var(--red)}
-.yn label:has(input:checked){background:var(--pink);color:var(--paper)}
-.resp{font-size:13px;color:var(--red);min-height:1.2em;margin-top:6px}
-.verdict{margin-top:8px;padding:12px;border:1px solid var(--pink);font-weight:700}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
-label.f{display:block;font-size:13px;color:var(--pdim);margin-bottom:4px}
-.doc input[type=text],.doc select{width:100%;font-size:16px;padding:11px 12px;border:1px solid #9d978a;background:#fbfaf6;color:var(--pink);border-radius:2px;min-height:46px}
-.sigbox{position:relative;border:1px dashed #8f897c;background:#fbfaf6;margin-top:6px}
-#sig{display:block;width:100%;height:170px;touch-action:none}
-.sigbox .x{position:absolute;left:12px;bottom:34px;font-size:20px;color:#b7b1a3;pointer-events:none}
-.sigbox .ln{position:absolute;left:34px;right:14px;bottom:40px;border-top:1px solid #cfc9bb;pointer-events:none}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.acts .btn.ghost{color:var(--pink);border-color:#9d978a}
-.policy{margin-top:14px;padding:14px;background:var(--pink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:14px}
+.yn{display:flex;gap:18px}
+.yn label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.yn input{width:19px;height:19px;accent-color:var(--pri)}
+.resp{font-size:13px;color:var(--sub);min-height:1.2em}
+.verdict{margin-top:14px;padding:12px 16px;border:1px solid var(--line);background:#f7f8fa;font-weight:700}
+.ftbl{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:15px}
+.ftbl th,.ftbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+.ftbl th{background:var(--th);font-weight:600;width:28%}
+.ftbl input[type=text],.ftbl select{width:100%;max-width:360px;font-size:16px;padding:0 12px;height:44px;border:1px solid #b9c0ca;border-radius:2px;background:#fff;color:var(--ink)}
+@media(max-width:520px){.ftbl th,.ftbl td{display:block;width:100%}.ftbl th{border-bottom:0;padding-bottom:6px}}
+.sigbox{position:relative;border:1px solid #b9c0ca;background:#fff;max-width:520px}
+#sig{display:block;width:100%;height:160px;touch-action:none}
+.sigbox .lb{position:absolute;left:12px;top:8px;font-size:12px;color:#9aa1ab;pointer-events:none}
+.policy{margin-top:16px;border:1px solid #c9d8f5;background:var(--hi);padding:14px 16px;font-size:15px}
+.policy b{color:var(--pri)}
 </style>
-<section class="wrap" data-step="1" hidden>
-  <article class="doc">
-    <span class="stamp">1급 기밀</span>
-    <div class="docno mono"><span>절차 2 / 6</span><span>LK09-TERRA2-202</span></div>
-    <h2>지원 동의서 및 설문</h2>
-    <p>지원자는 아래 약관과 서약 전문을 끝까지 열람한 후 일괄 동의하여야 합니다. 동의하지 않으면 심사 대상에서 제외됩니다.</p>
+<section data-step="1" hidden>
+  <h2 class="tt">약관 및 서약 동의</h2>
+  <p class="small" style="margin:0 0 10px">아래 약관과 서약 전문을 끝까지 읽은 뒤 동의해 주십시오. 동의하지 않으면 심사 대상에서 제외됩니다.</p>
+  <div class="terms" id="terms" tabindex="0" aria-label="약관 및 서약 전문">
+    <h5>① 주영생명 심우주 탐사대원 단체 생명보험 약관</h5>
+    <ol>
+      <li><b>제1조 (목적)</b> 이 보험은 테라-II 탐사 임무 중 발생한 피보험자의 사망·실종에 대하여 보험금을 지급함을 목적으로 한다.</li>
+      <li><b>제2조 (실종의 정의)</b> 피보험자가 기지 격벽 외부에서 72시간 이상 교신이 두절된 경우, 회사는 이를 사망으로 간주한다.</li>
+      <li><b>제3조 (음성 복제)</b> 행성 생명체에 의해 피보험자의 음성이 복제된 경우, 복제된 음성의 발언은 피보험자 본인의 의사로 보지 않는다.</li>
+      <li><b>제4조 (면책 사유)</b> 피보험자가 수동 레버로 에어록을 개방하여 발생한 사고에 대하여는 보험금을 지급하지 아니한다.</li>
+      <li><b>제5조 (본인 확인)</b> 동일한 피보험자가 2인 이상 귀환한 것으로 확인될 경우, 회사는 생체 정밀 검사가 끝날 때까지 모든 귀환자의 본인 인정을 보류한다.</li>
+      <li><b>제6조 (유해 회수)</b> 행성 식생에 흡수된 유해는 회수 대상에서 제외한다.</li>
+      <li><b>제7조 (계약의 시점)</b> 이 계약은 피보험자가 서명한 시점이 아니라, 피보험자가 처음으로 테라-II에 기록된 시점부터 효력이 발생한다.</li>
+    </ol>
+    <h5>② 탐사 중 사망·실종에 관한 면책 동의서</h5>
+    <p>본인은 테라-II의 환경이 완전히 규명되지 않았음을 인지하며, 임무 수행 중 발생하는 신체적·정신적 손상과 실종에 대하여 NASA 심우주탐사국에 책임을 묻지 않는다.</p>
+    <p>본인이 탐사 중 테라-II 관측 기지의 장비·설비·구조물을 파손한 경우, 이로 인한 경제적 손해는 본인이 전액 부담하며 NASA 심우주탐사국 및 COSMOS 탐사국은 이에 대하여 책임지지 아니한다.</p>
+    <h5>③ 음성·생체 정보 수집 및 이용 동의</h5>
+    <p>본부는 대원의 본인 확인을 위하여 음성 파형과 생체 전기 신호를 기록한다. 수집된 정보는 임무 종료 후에도 파기되지 않으며, 동일한 파형이 다른 위치에서 수신될 경우 비교 자료로 사용된다.</p>
+    <h5>④ 1차 선발 탐사대 관련 보안 서약</h5>
+    <p>본인은 1차 선발 탐사대(LK-09)의 임무 경과에 관하여 알게 된 일체의 내용을 외부에 누설하지 않는다. 특히 DAY 3 01:12 이후의 교신 내용은 누구에게도 재생하지 않는다.</p>
+    <h5>⑤ 개인 물품 및 유품 보관 동의</h5>
+    <p>임무 중 회수가 불가능한 경우, 대원의 개인 물품은 지구 귀환선에 적재되지 않으며 테라-II 관측 기지에 보관된다. 보관된 물품의 위치는 야간에 변경될 수 있다.</p>
+    <div class="end">- 약관 및 서약 전문 끝 -</div>
+  </div>
+  <label class="all"><input type="checkbox" id="allAgree" disabled> 위 약관 및 서약에 모두 동의합니다.</label>
+  <p class="hint" id="readHint">약관 전문을 끝까지 읽어야 동의할 수 있습니다.</p>
+  <div id="chkList" style="margin-top:6px"></div>
 
-    <div class="terms" id="terms" tabindex="0" aria-label="약관 및 서약 전문">
-      <h4>① 주영생명 심우주 탐사대원 단체 생명보험 약관</h4>
-      <ol>
-        <li><b>제1조 (목적)</b> 이 보험은 테라-II 탐사 임무 중 발생한 피보험자의 사망·실종에 대하여 보험금을 지급함을 목적으로 한다.</li>
-        <li><b>제2조 (실종의 정의)</b> 피보험자가 기지 격벽 외부에서 72시간 이상 교신이 두절된 경우, 본사는 이를 사망으로 간주한다.</li>
-        <li><b>제3조 (음성 복제)</b> 행성 생명체에 의해 피보험자의 음성이 복제된 경우, 복제된 음성의 발언은 피보험자 본인의 의사로 보지 않는다.</li>
-        <li><b>제4조 (면책 사유)</b> 피보험자가 수동 레버로 에어록을 개방하여 발생한 사고에 대하여는 보험금을 지급하지 아니한다.</li>
-        <li><b>제5조 (본인 확인)</b> 동일한 피보험자가 2인 이상 귀환한 것으로 확인될 경우, 본사는 생체 정밀 검사가 끝날 때까지 모든 귀환자의 본인 인정을 보류한다.</li>
-        <li><b>제6조 (유해 회수)</b> 행성 식생에 흡수된 유해는 회수 대상에서 제외한다.</li>
-        <li><b>제7조 (계약의 시점)</b> 이 계약은 피보험자가 서명한 시점이 아니라, 피보험자가 처음으로 테라-II에 기록된 시점부터 효력이 발생한다.</li>
-      </ol>
-      <h4>② 탐사 중 사망·실종에 관한 면책 동의서</h4>
-      <p>본인은 테라-II의 환경이 완전히 규명되지 않았음을 인지하며, 임무 수행 중 발생하는 신체적·정신적 손상과 실종에 대하여 NASA 심우주탐사국에 책임을 묻지 않는다.</p>
-      <p>본인이 탐사 중 테라-II 관측 기지의 장비·설비·구조물을 파손한 경우, 이로 인한 경제적 손해는 본인이 전액 부담하며 NASA 심우주탐사국 및 COSMOS 탐사국은 이에 대하여 책임지지 아니한다.</p>
-      <h4>③ 음성·생체 정보 수집 및 이용 동의</h4>
-      <p>본부는 대원의 본인 확인을 위하여 음성 파형과 생체 전기 신호를 기록한다. 수집된 정보는 임무 종료 후에도 파기되지 않으며, 동일한 파형이 다른 위치에서 수신될 경우 비교 자료로 사용된다.</p>
-      <h4>④ 1차 선발 탐사대 관련 보안 서약</h4>
-      <p>본인은 1차 선발 탐사대(LK-09)의 임무 경과에 관하여 지득한 일체의 내용을 외부에 누설하지 않는다. 특히 DAY 3 01:12 이후의 교신 내용은 누구에게도 재생하지 않는다.</p>
-      <h4>⑤ 개인 물품 및 유품 보관 동의</h4>
-      <p>임무 중 회수가 불가능한 경우, 대원의 개인 물품은 지구 귀환선에 적재되지 않으며 테라-II 관측 기지에 보관된다. 보관된 물품의 위치는 야간에 변경될 수 있다.</p>
-      <div class="end mono">— 약관 및 서약 전문 끝 —</div>
-    </div>
-    <label class="all"><input type="checkbox" id="allAgree" disabled> 위 약관 및 서약에 모두 동의합니다</label>
-    <p class="hint" id="readHint">약관 전문을 끝까지 열람해야 동의할 수 있습니다.</p>
-    <div id="chkList"></div>
+  <h2 class="tt">탐사 적합성 자가 신고</h2>
+  <div id="fit"></div>
+  <div class="verdict" id="verdict" hidden>판정: 탐사 적합. 이상 징후는 현지에서 재검사합니다.</div>
 
-    <h3>⑥ 탐사 적합성 자가 신고</h3>
-    <div id="fit"></div>
-    <div class="verdict" id="verdict" hidden>판정: 탐사 적합. 이상 징후는 현지에서 재검사합니다.</div>
+  <h2 class="tt">사망보험금 수익자 지정</h2>
+  <table class="ftbl"><tbody>
+    <tr><th><label for="benName">수익자 성명</label></th><td><input type="text" id="benName" autocomplete="off" maxlength="12"></td></tr>
+    <tr><th><label for="benRel">관계</label></th><td><select id="benRel"><option value="">선택</option><option>부모</option><option>형제·자매</option><option>배우자</option><option>기타</option></select></td></tr>
+  </tbody></table>
+  <p class="small" id="benMsg">수익자 정보는 저장되지 않습니다.</p>
 
-    <h3>⑦ 사망보험금 수익자 지정</h3>
-    <div class="row">
-      <div><label class="f" for="benName">수익자 성명</label><input type="text" id="benName" autocomplete="off" maxlength="12" placeholder="성명"></div>
-      <div><label class="f" for="benRel">관계</label><select id="benRel"><option value="">선택</option><option>부모</option><option>형제·자매</option><option>배우자</option><option>기타</option></select></div>
-    </div>
-    <p class="small" id="benMsg" style="margin-top:8px">수익자 정보는 저장되지 않습니다.</p>
-
-    <h3>⑧ 서명</h3>
-    <div class="sigbox"><canvas id="sig" aria-label="서명 입력란"></canvas><span class="x">×</span><span class="ln"></span></div>
-    <p class="small" id="sigMsg">위 칸에 손가락으로 서명하십시오.</p>
-    <div class="acts">
-      <button class="btn ghost" id="sigClear" type="button">다시 쓰기</button>
-      <button class="btn" id="joinBtn" type="button" disabled>가입 완료</button>
-    </div>
-    <div class="policy" id="policyBox" hidden></div>
-    <div class="acts" id="toReg" hidden><button class="btn" data-go="2">대원 등록으로</button></div>
-  </article>
+  <h2 class="tt">서명 <span class="req">*</span></h2>
+  <div class="sigbox"><canvas id="sig" aria-label="서명 입력란"></canvas><span class="lb">이 칸에 서명해 주십시오</span></div>
+  <p class="small" id="sigMsg">손가락이나 마우스로 서명하십시오.</p>
+  <div class="btns" style="justify-content:flex-start;margin-top:10px">
+    <button class="btn ghost" id="sigClear" type="button">다시 쓰기</button>
+    <button class="btn" id="joinBtn" type="button" disabled>동의 및 가입</button>
+  </div>
+  <div class="policy" id="policyBox" hidden></div>
+  <div class="btns" id="toReg" hidden><button class="btn" data-go="2">다음 단계</button></div>
 </section>
 
 <style>
-.scan{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--pink);color:#cfd8d6;padding:14px;margin-top:14px;line-height:1.8;min-height:60px}
-.scan .r{color:var(--red2)}
-.voice{margin-top:16px;border:1px solid #b9b3a5;padding:16px;background:#f3f1ea}
-.voice .line{font-family:"Noto Serif KR",serif;font-size:20px;margin:6px 0 12px}
-#wave{display:block;width:100%;height:70px;background:var(--pink)}
+.scan{border:1px solid var(--line);background:#f7f8fa;padding:14px 16px;font-size:14.5px;line-height:1.9;margin-top:16px}
+.scan .r{color:var(--req)}
+.voice{margin-top:22px;border:1px solid var(--line);padding:18px}
+.voice .line{font-size:19px;font-weight:700;margin:6px 0 12px}
+#wave{display:block;width:100%;height:64px;background:#f1f4f9;border:1px solid var(--line)}
+#wave{color:#1a5fd0}
 </style>
-<section class="wrap" data-step="2" hidden>
-  <article class="doc">
-    <div class="docno mono"><span>절차 3 / 6</span><span>LK09-TERRA2-203</span></div>
-    <h2>대원 등록</h2>
-    <p>콜사인은 교신 시 본인 확인에 사용됩니다. <b>타인의 콜사인으로 호출될 경우 응답하지 마십시오.</b></p>
-    <form id="regForm" autocomplete="off">
-      <div class="row">
-        <div><label class="f" for="cs">콜사인 (2~10자)</label><input type="text" id="cs" maxlength="10" placeholder="예: 오리온" required></div>
-        <div><label class="f" for="party">동행 대원 수</label><select id="party"><option value="1">본인만</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></div>
-      </div>
-      <div class="acts"><button class="btn" id="regBtn">콜사인 등록</button></div>
-    </form>
-    <div class="scan" id="scan" hidden></div>
-    <div class="voice" id="voice" hidden>
-      <p class="small" style="margin:0">본인 확인용 음성 문장을 소리 내어 읽으십시오.</p>
-      <p class="line" id="vline"></p>
-      <canvas id="wave" aria-hidden="true"></canvas>
-      <p class="small" id="vmsg" style="margin:8px 0 0">녹음은 실제로 저장되지 않습니다.</p>
-      <div class="acts"><button class="btn" id="vBtn" type="button">읽기 시작</button></div>
-    </div>
-    <div class="acts" id="toTicket" hidden><button class="btn" id="issueBtn">지원서 제출</button></div>
-  </article>
+<section data-step="2" hidden>
+  <h2 class="tt">대원 정보 입력</h2>
+  <p class="small" style="margin:0 0 10px">콜사인은 교신 시 본인 확인에 사용됩니다. <b>타인의 콜사인으로 호출될 경우 응답하지 마십시오.</b></p>
+  <form id="regForm" autocomplete="off">
+    <table class="ftbl"><tbody>
+      <tr><th><label for="cs">콜사인 <span class="req">*</span></label></th><td><input type="text" id="cs" maxlength="10" placeholder="2~10자" required></td></tr>
+      <tr><th><label for="party">동행 대원 수</label></th><td><select id="party"><option value="1">본인만</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></td></tr>
+    </tbody></table>
+    <div class="btns"><button class="btn" id="regBtn">콜사인 등록</button></div>
+  </form>
+  <div class="scan" id="scan" hidden></div>
+  <div class="voice" id="voice" hidden>
+    <h4 style="margin:0">본인 확인용 음성 등록</h4>
+    <p class="small" style="margin:4px 0 0">아래 문장을 소리 내어 읽어 주십시오.</p>
+    <p class="line" id="vline"></p>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <p class="small" id="vmsg" style="margin:8px 0 0">녹음 파일은 실제로 저장되지 않습니다.</p>
+    <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="btn ghost" id="vBtn" type="button">읽기 시작</button></div>
+  </div>
+  <div class="btns" id="toTicket" hidden><button class="btn" id="issueBtn">지원서 제출</button></div>
 </section>
 
 <style>
-.tk{background:var(--paper);color:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) 120px;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55);position:relative}
-@media(max-width:520px){.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0!important;border-top:2px dashed #b9b3a5}}
-.tk .main{padding:20px 20px 64px;position:relative}
-.tk .hd{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--pdim);font-family:"IBM Plex Mono",monospace}
-.tk .cs{font-family:"Noto Serif KR",serif;font-size:clamp(30px,8vw,44px);font-weight:900;margin:8px 0 12px;overflow-wrap:anywhere;line-height:1.1}
-.tk dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
-.tk dt{font-size:12px;color:var(--pdim)}
-.tk dd{margin:0;font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;overflow-wrap:anywhere}
-.tk .stub{border-left:2px dashed #b9b3a5;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#dcd8cc}
-.tk .stub b{font-family:"IBM Plex Mono",monospace;font-size:26px;display:block}
-.tk .sigimg{height:40px;max-width:100%;object-fit:contain;object-position:left;mix-blend-mode:multiply;display:block;margin-top:10px}
-.tk .ok{position:absolute;right:18px;bottom:16px;border:3px solid var(--red);color:var(--red);font-weight:900;padding:4px 12px;transform:rotate(-9deg);font-size:18px;background:rgba(232,229,220,.7)}
-.tk.lost{filter:grayscale(.6)}
-.tk.lost .ok{border-color:#222;color:#222}
-.tkwrap{margin:26px 0}
-.tip{font-size:14px;color:#bdb9ae;border-left:2px solid var(--red);padding:2px 0 2px 12px;margin:16px 0}
+.cdbox{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:18px;margin-top:12px}
+.cdbox b{font-size:34px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.res{border:1px solid #c9d8f5;background:var(--hi);padding:22px 18px;text-align:center;margin-bottom:22px}
+.res p{margin:0}
+.res .big{font-size:clamp(19px,4vw,24px);font-weight:800;margin:6px 0;letter-spacing:-.02em}
+.res .big em{font-style:normal;color:var(--pri)}
+.tkwrap{margin:8px 0 0}
 </style>
-<section class="wrap" data-step="3" hidden>
+<section data-step="3" hidden>
   <div id="waitBox">
-    <div class="docno mono" style="margin-top:26px"><span>절차 4 / 6</span><span>LK09-TERRA2-204</span><span id="rcpNo"></span></div>
-    <h2 style="font-size:clamp(26px,5vw,36px)">지원서가 접수되었습니다</h2>
-    <p style="color:#bdb9ae">본부가 지원자의 적합성을 심사하고 있습니다. 결과는 이 화면에 통보됩니다.</p>
-    <div class="facts" style="grid-template-columns:minmax(0,1fr)"><div><b id="cd">--:--</b><span>결과 통보까지</span></div></div>
-    <div class="scan" id="judge" style="margin-top:0"></div>
-    <p class="tip">이 화면을 닫아도 됩니다. 같은 기기·같은 브라우저로 다시 접속하면 결과를 확인할 수 있습니다.</p>
+    <h2 class="tt">심사 진행 현황</h2>
+    <table class="tbl"><tbody>
+      <tr><th>접수번호</th><td id="rcpNo"></td></tr>
+      <tr><th>진행 상태</th><td>서류 심사 중</td></tr>
+    </tbody></table>
+    <div class="cdbox"><b id="cd">--:--</b><span class="small">결과 통보까지 남은 시간</span></div>
+    <div class="scan" id="judge"></div>
+    <div class="note">이 화면을 닫아도 됩니다. 같은 기기·같은 브라우저로 다시 접속하면 결과를 확인할 수 있습니다.</div>
   </div>
   <div id="selBox" hidden>
-    <div class="docno mono" style="margin-top:26px"><span>절차 4 / 6</span><span>LK09-TERRA2-204</span><span>선정 통지</span></div>
-    <span class="stamp">선정</span>
-    <h2 style="font-size:clamp(28px,6vw,42px);margin:12px 0 10px">귀하는 2차 선발 탐사대<br>탑승 대상자로 선정되었습니다</h2>
-    <p style="color:#bdb9ae">선정 사유: <b style="color:var(--red2)">1차 선발 탐사대 기록과 일치</b></p>
+    <h2 class="tt">심사 결과 조회</h2>
+    <div class="res">
+      <p class="small">2차 선발 탐사대 서류 심사 결과</p>
+      <p class="big">귀하는 탑승 대상자로 <em>선정</em>되었습니다.</p>
+      <p class="small">선정 사유: 1차 선발 탐사대 기록과 일치</p>
+    </div>
     <div class="tkwrap" id="tkA"></div>
-    <p class="tip"><b>내 탑승권</b> 탭이 열렸습니다. 부스 입장 전 진행 요원에게 보여 주십시오. 탑승권은 이 기기·이 브라우저에만 저장되니 <b>화면을 캡처</b>해 두는 것을 권장합니다.</p>
-    <button class="btn" data-go="4">사전 교육 받기</button>
+    <div class="note">상단 메뉴에 <b>탑승권 조회</b>가 열렸습니다. 부스 입장 전 진행 요원에게 탑승권을 보여 주십시오. 탑승권은 이 기기·이 브라우저에만 저장되므로 <b>화면 캡처</b>를 권장합니다.</div>
+    <div class="btns"><button class="btn" data-go="4">사전 교육 받기</button></div>
   </div>
 </section>
 
 <style>
-.edu h2{font-size:clamp(26px,5vw,36px);margin:6px 0 10px}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
-@media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}}
-.rule{background:var(--bg2);border:1px solid var(--line);padding:16px}
-.rule .n{font-size:12.5px;color:var(--red2);font-family:"IBM Plex Mono",monospace}
-.rule h3{font-size:19px;margin:6px 0 8px}
-.rule p{margin:0;color:#c3bfb4;font-size:15px}
-.rule .why{margin-top:10px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
-.log{background:#050606;border:1px solid var(--line);padding:16px;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.75;min-height:180px}
-.log .t{color:var(--dim)}
-.log .u{color:var(--red2)}
-.log .me{color:#fff;background:#3a1210}
-.idg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;margin:16px 0}
-@media(max-width:600px){.idg{grid-template-columns:minmax(0,1fr)}}
-#noise{width:100%;max-width:240px;aspect-ratio:3/4;display:block;background:#000;border:1px solid var(--line)}
-.cap{font-size:12.5px;color:var(--dim);margin-top:6px;font-family:"IBM Plex Mono",monospace}
-.idt{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
-.idt dt{color:var(--dim)}
-.idt dd{margin:0}
-.pw{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.pw div{flex:1;min-width:140px;border:1px solid var(--red);padding:14px}
-.pw span{font-size:12.5px;color:var(--dim);display:block}
-.pw b{font-family:"Noto Serif KR",serif;font-size:30px}
-.quiz .qq{border:1px solid var(--line);padding:16px;margin:12px 0;background:var(--bg2)}
-.quiz .qq p{margin:0 0 10px;font-weight:500}
-.quiz button.o{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--ink);padding:12px;margin:6px 0;min-height:46px;border-radius:3px}
-.quiz button.o.right{border-color:#4f8c7c;color:#bfe3d8}
-.quiz button.o.wrong{border-color:var(--red);color:var(--red2)}
-.quiz .fb{font-size:13.5px;min-height:1.3em;color:var(--red2)}
-.sec{margin:34px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
-.sec h3{font-size:22px}
+.rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rule{border-bottom:1px solid var(--line);padding:14px 4px}
+.rule .n{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--pri);padding:1px 8px;border-radius:2px;margin-right:6px}
+.rule h3{display:inline;font-size:16.5px}
+.rule p{margin:6px 0 0}
+.rule .why{font-size:13px;color:var(--sub);margin-top:4px}
+.log{border:1px solid var(--line);background:#f7f8fa;padding:14px 16px;font-size:14.5px;line-height:1.8;min-height:160px}
+.log .t{color:#8a919b;font-variant-numeric:tabular-nums}
+.log .u{color:var(--req);font-weight:600}
+.log .me{background:#fff0f0}
+.idg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:560px){.idg{grid-template-columns:minmax(0,1fr)}}
+#noise{width:150px;aspect-ratio:3/4;display:block;border:1px solid var(--line);background:#ddd}
+.cap{font-size:12.5px;color:var(--sub);margin-top:4px}
+.pw{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);text-align:center}
+.pw th{background:var(--th);padding:9px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.pw td{padding:16px;font-size:24px;font-weight:800;border-bottom:1px solid var(--line)}
+.quiz .qq{border-bottom:1px solid var(--line);padding:14px 2px}
+.quiz .qq:first-child{border-top:2px solid var(--ink)}
+.quiz .qq p{margin:0 0 8px;font-weight:600}
+.quiz button.o{display:block;width:100%;text-align:left;background:#fff;border:1px solid #c5cbd4;color:var(--ink);padding:10px 12px;margin:6px 0;min-height:44px;border-radius:2px}
+.quiz button.o.right{border-color:var(--pri);background:var(--hi);font-weight:600}
+.quiz button.o.wrong{border-color:var(--req);color:var(--req)}
+.quiz .fb{font-size:13.5px;min-height:1.2em;color:var(--req)}
 </style>
-<section class="wrap edu" data-step="4" hidden>
-  <div class="docno mono" style="margin-top:26px"><span>절차 5 / 6</span><span>LK09-TERRA2-205</span><span>사전 교육 자료</span></div>
-  <h2>탐사 사전 교육</h2>
-  <p style="color:#bdb9ae;max-width:36em">아래 수칙은 1차 선발 탐사대의 기록을 바탕으로 작성되었습니다. 모든 수칙은 탑승 후 예외 없이 적용됩니다.</p>
-  <div class="rules" id="rules"></div>
+<section data-step="4" hidden>
+  <h2 class="tt">탐사대원 사전 안전교육</h2>
+  <p class="small" style="margin:0 0 10px">아래 수칙은 1차 선발 탐사대의 기록을 바탕으로 작성되었으며, 탑승 후 예외 없이 적용됩니다.</p>
+  <ul class="rules" id="rules"></ul>
 
-  <div class="sec"><h3>1차 탐사대 교신 기록 (일부 공개)</h3>
-  <p class="small">DAY 3 · 주파수 142.8 MHz · 녹음 대원 신지원</p></div>
+  <h2 class="tt">[참고] 1차 탐사대 교신 녹취록</h2>
+  <p class="small" style="margin:0 0 8px">DAY 3 · 주파수 142.8 MHz · 녹음 대원 신지원</p>
   <div class="log" id="log" aria-live="polite"></div>
   <p class="small" id="logNote" hidden>※ 마지막 교신의 수신 시각은 기록되지 않았습니다. 이 교신은 귀하의 음성 등록보다 먼저 수신되었습니다.</p>
 
-  <div class="sec"><h3>행성 생명체 식별 정보</h3></div>
+  <h2 class="tt">행성 생명체 식별 정보</h2>
   <div class="idg">
-    <div><canvas id="noise" width="120" height="160" aria-label="이미지 확보 실패"></canvas><div class="cap">이미지 확보 실패 · 촬영 시도 14회</div></div>
-    <dl class="idt">
-      <dt>보행 흔적</dt><dd>성인 남성과 같은 보폭. 발가락 구분이 없는 매끄러운 타원형. 경계 말뚝 앞에서 끊김.</dd>
-      <dt>외형</dt><dd>인간과 닮았으나 관절이 비정상적인 방향으로 꺾여 있음. 검은 실루엣으로만 관측됨.</dd>
-      <dt>음성</dt><dd>대원의 교신 파형을 0.01초 단위로 나눠 다시 재생함. 억양과 숨소리까지 복제함.</dd>
-      <dt>활동 조건</dt><dd>일몰 후, 영하의 기온, 짙은 안개. 14.2~18.9 Hz 저주파 잡음이 함께 관측됨.</dd>
-      <dt>식생</dt><dd>바람 없이 움직이며 하루 약 15cm 자람. 야간에 군락의 좌표가 바뀜.</dd>
-      <dt>개체 수</dt><dd>추정 불가. 이 행성 전체가 하나의 개체일 가능성이 있음.</dd>
-    </dl>
+    <div><canvas id="noise" width="120" height="160" aria-label="사진 없음"></canvas><div class="cap">사진 확보 실패 (촬영 시도 14회)</div></div>
+    <table class="tbl"><tbody>
+      <tr><th>보행 흔적</th><td>성인 남성과 같은 보폭. 발가락 구분이 없는 매끄러운 타원형. 경계 말뚝 앞에서 끊김.</td></tr>
+      <tr><th>외형</th><td>인간과 닮았으나 관절이 비정상적인 방향으로 꺾여 있음.</td></tr>
+      <tr><th>음성</th><td>대원의 교신 파형을 0.01초 단위로 나눠 다시 재생함. 억양과 숨소리까지 복제함.</td></tr>
+      <tr><th>활동 조건</th><td>일몰 후, 영하의 기온, 짙은 안개. 14.2~18.9 Hz 저주파 잡음 동반.</td></tr>
+      <tr><th>식생</th><td>바람 없이 움직이며 하루 약 15cm 자람. 야간에 군락의 좌표가 바뀜.</td></tr>
+      <tr><th>개체 수</th><td>추정 불가. 행성 전체가 하나의 개체일 가능성 있음.</td></tr>
+    </tbody></table>
   </div>
 
-  <div class="sec"><h3>식별 신호 (암구호)</h3>
-  <p class="small">동료의 목소리가 들려도 암구호에 응답하지 못하면 동료가 아닙니다. 탑승권에도 기록됩니다.</p></div>
-  <div class="pw"><div><span>질문</span><b id="pwQ">-</b></div><div><span>응답</span><b id="pwA">-</b></div></div>
+  <h2 class="tt">식별 신호(암구호) 지급</h2>
+  <table class="pw"><thead><tr><th>질문</th><th>응답</th></tr></thead><tbody><tr><td id="pwQ">-</td><td id="pwA">-</td></tr></tbody></table>
+  <p class="small">동료의 목소리가 들려도 암구호에 응답하지 못하면 동료가 아닙니다. 암구호는 탑승권에도 기록됩니다.</p>
 
-  <div class="sec quiz"><h3>교육 이수 확인</h3>
-  <div id="quiz"></div></div>
-  <button class="btn" id="finBtn" disabled>교육 이수 완료</button>
-  <div style="height:40px"></div>
+  <h2 class="tt">교육 이수 확인 평가</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="btns"><button class="btn" id="finBtn" disabled>교육 이수 완료</button></div>
 </section>
 
 <style>
-.alert{position:fixed;inset:0;z-index:50;background:#2a0705;display:grid;place-items:center;padding:20px;animation:fl 2.4s 1}
-@keyframes fl{0%,8%,16%{background:#000}4%,12%,20%,100%{background:#2a0705}}
-.alert .box{max-width:620px;color:#ffd8d2}
-.alert .k{font-family:"IBM Plex Mono",monospace;color:var(--red2);font-size:13px}
-.alert h2{font-size:clamp(26px,6vw,40px);margin:10px 0 14px;color:#fff}
-.alert p{margin:0 0 10px}
-.alert .names{font-family:"IBM Plex Mono",monospace;border-top:1px solid #6a1d16;border-bottom:1px solid #6a1d16;padding:12px 0;margin:16px 0}
-.alert .last{font-family:"Noto Serif KR",serif;font-size:22px;color:#fff;margin-top:18px}
-.done h2{font-size:clamp(28px,6vw,42px);margin:8px 0 12px}
+.pop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.pop .w{background:#fff;width:100%;max-width:460px;border:1px solid #888;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pop .bar{background:var(--req);color:#fff;font-weight:700;padding:10px 14px;font-size:15px}
+.pop .bd{padding:18px 16px}
+.pop h2{font-size:20px;margin:0 0 10px}
+.pop p{margin:0 0 8px;font-size:15px}
+.pop .names{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0;font-weight:600}
+.pop .ft{display:flex;justify-content:space-between;align-items:center;background:#333;color:#ddd;padding:8px 12px;font-size:13px}
+.pop .ft label{display:flex;gap:6px;align-items:center}
+.pop .ft button{background:none;border:0;color:#fff;font-size:14px;padding:6px 4px}
 </style>
-<section class="wrap done" data-step="5" hidden>
-  <div class="docno mono" style="margin-top:26px"><span>절차 6 / 6</span><span>LK09-TERRA2-206</span></div>
-  <h2>탑승을 승인합니다</h2>
-  <p style="color:#bdb9ae">사전 교육 이수가 확인되었습니다. 부스 입장 전 <b>내 탑승권</b>을 진행 요원에게 제시하십시오.</p>
+<section data-step="5" hidden>
+  <h2 class="tt">탑승 승인</h2>
+  <div class="res"><p class="big">사전 교육 이수가 확인되었습니다.<br><em>탑승을 승인합니다.</em></p><p class="small">부스 입장 전 탑승권을 진행 요원에게 제시하십시오.</p></div>
   <div id="doneNotice"></div>
-  <div class="acts"><a class="btn" href="#ticket" style="text-decoration:none">내 탑승권 보기</a><button class="btn ghost" id="replayAlert">본부 공지 다시 보기</button></div>
-  <div style="height:40px"></div>
+  <div class="btns"><a class="btn" href="#ticket">탑승권 조회</a><button class="btn ghost" id="replayAlert">긴급 공지 다시 보기</button></div>
 </section>
-<div class="alert" id="alert" hidden role="alertdialog" aria-labelledby="alT">
-  <div class="box">
-    <div class="k">NASA 심우주탐사국 · 긴급 공지 · LK09-TERRA2-000</div>
-    <h2 id="alT">1차 탐사대 잔류 인원<br>신호 재수신</h2>
-    <p>2차 선발 탐사대는 예정대로 출발합니다.</p>
-    <p>신호 발신 위치: <b>2차 탐사대 착륙 예정 지점</b></p>
-    <div class="names" id="alNames"></div>
-    <p style="font-size:13px;color:#d79a91">※ 위 명단은 귀하의 탑승 전에 작성되었습니다.</p>
-    <p class="last">“여기… 우리만 있는 게 아니야.”</p>
-    <div class="acts"><button class="btn" id="alClose">확인</button></div>
   </div>
-</div>
+  <div class="pop" id="alert" hidden role="alertdialog" aria-labelledby="alT">
+    <div class="w">
+      <div class="bar">[긴급 공지] 1차 선발 탐사대 관련 안내</div>
+      <div class="bd">
+        <h2 id="alT">1차 탐사대 잔류 인원 신호 재수신</h2>
+        <p>2차 선발 탐사대는 예정대로 출발합니다.</p>
+        <p>신호 발신 위치: <b>2차 탐사대 착륙 예정 지점</b></p>
+        <div class="names" id="alNames"></div>
+        <p class="small">※ 위 명단은 귀하의 탑승 전에 작성되었습니다.</p>
+        <p style="margin-top:12px">“여기… 우리만 있는 게 아니야.”</p>
+      </div>
+      <div class="ft"><label><input type="checkbox"> 오늘 하루 열지 않기</label><button id="alClose">닫기 ✕</button></div>
+    </div>
+  </div>
 </main>
 
-<!-- ============ 내 탑승권 ============ -->
 <style>
-.tv{padding-top:30px;padding-bottom:50px}
-.tv h1{font-size:clamp(28px,6vw,40px);margin:4px 0 8px}
-.empty{border:1px dashed var(--line);padding:30px 20px;text-align:center;color:var(--dim)}
-.staff{margin-top:22px;border:1px solid var(--line);padding:16px;background:var(--bg2)}
-.staff label{font-size:13px;color:var(--dim);display:block;margin-bottom:6px}
-.staff .r{display:flex;gap:8px}
-.staff input{flex:1;font-size:16px;padding:11px;background:#07080a;border:1px solid var(--line);color:var(--ink);border-radius:3px;min-height:46px}
-.status{margin-top:16px;font-size:14px;color:#bdb9ae}
-.status b{color:var(--red2)}
-.freq{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
-.freq .r{display:flex;gap:8px;align-items:center}
-.freq input{width:9em;font-size:16px;padding:10px;background:#07080a;border:1px solid var(--line);color:var(--ink);font-family:"IBM Plex Mono",monospace;min-height:46px}
+.tk{position:relative;border:1px solid #9aa1ab;background:#fff;padding:22px 20px 20px;max-width:620px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tk::before{content:"";position:absolute;inset:5px;border:1px solid #d3d7de;pointer-events:none}
+.tk-h{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.tk-t{text-align:center;font-size:28px;font-weight:800;letter-spacing:.5em;margin:10px 0 16px;padding-left:.5em}
+.tk-tb{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ink)}
+.tk-tb th,.tk-tb td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+.tk-tb th{background:var(--th);width:32%;font-weight:600}
+.tk-tb td.cs{font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.tk-p{text-align:center;margin:18px 0 14px;font-size:15px}
+.tk-f{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tk-sig{font-size:12.5px;color:var(--sub)}
+.tk-sig img{display:block;height:44px;max-width:180px;object-fit:contain;object-position:left;border-bottom:1px solid #999;margin-bottom:3px}
+.tk-org{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.seal{display:grid;place-items:center;width:58px;height:58px;border:3px solid #c62828;color:#c62828;font-size:11px;line-height:1.15;text-align:center;font-weight:800;transform:rotate(-4deg);opacity:.85}
+.tk .ok{position:absolute;right:26px;top:96px;border:3px double #c62828;color:#c62828;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.3;transform:rotate(-12deg);opacity:.85;background:rgba(255,255,255,.4)}
+.tk.lost{filter:grayscale(1);opacity:.85}
+.tk.lost .ok{border-color:#111;color:#111}
+.tv-st{max-width:620px;margin:14px auto 0;font-size:15px}
+.tv-st b{color:var(--pri)}
+.staff{max-width:620px;margin:20px auto 0;border:1px solid var(--line);padding:14px 16px;background:#f7f8fa}
+.staff label{font-size:13.5px;color:var(--sub);display:block;margin-bottom:6px}
+.staff .r,.freq .r{display:flex;gap:8px}
+.staff input,.freq input{flex:1;max-width:240px;height:46px;font-size:16px;padding:0 12px;border:1px solid #b9c0ca;border-radius:2px}
+.empty{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:40px 16px;text-align:center;color:var(--sub)}
 </style>
 <main id="v-ticket" hidden>
-  <section class="wrap tv">
-    <div class="docno mono"><span>LK09-TERRA2-B</span><span>탑승권 확인</span></div>
-    <h1>부스 입장 전<br>탑승권 확인을 도와드리겠습니다</h1>
-    <p style="color:#bdb9ae">이 화면을 진행 요원에게 보여 주십시오.</p>
-    <div class="tkwrap" id="tkB"></div>
-    <div id="tkEmpty" class="empty" hidden>발급된 탑승권이 없습니다.<div class="acts" style="justify-content:center"><a class="btn" href="#apply" style="text-decoration:none">탑승 절차 시작</a></div></div>
-    <div class="status" id="tkStatus"></div>
+  <div class="sub"><div class="wrap">
+    <div class="bc">홈 &gt; 탐사대 모집 &gt; 탑승권 조회</div>
+    <h1>탑승권 조회</h1>
+  </div></div>
+  <div class="wrap cont">
+    <div class="note" style="margin:0 auto 20px;max-width:620px;text-align:center">부스 입장 전 탑승권 확인을 도와드리겠습니다.<br>이 화면을 진행 요원에게 보여 주십시오.</div>
+    <div id="tkB"></div>
+    <div id="tkEmpty" class="empty" hidden>조회된 탑승권이 없습니다.<div class="btns"><a class="btn" href="#apply">탐사대 지원하기</a></div></div>
+    <div class="tv-st" id="tkStatus"></div>
     <div class="staff" id="staffBox" hidden>
-      <label for="staffCode">진행 요원 전용 · 확인 코드</label>
-      <div class="r"><input type="password" id="staffCode" inputmode="numeric" autocomplete="off" maxlength="8"><button class="btn" id="staffBtn">탑승 확인</button></div>
-      <p class="small" id="staffMsg" style="margin:8px 0 0"></p>
+      <label for="staffCode">진행 요원 전용 · 탑승 확인 코드</label>
+      <div class="r"><input type="password" id="staffCode" inputmode="numeric" autocomplete="off" maxlength="8"><button class="btn" id="staffBtn">확인</button></div>
+      <p class="small" id="staffMsg" style="margin:6px 0 0"></p>
     </div>
-    <div class="freq">
-      <label class="small" for="freqIn">기록 열람 주파수 (MHz)</label>
-      <div class="r"><input type="text" id="freqIn" inputmode="decimal" placeholder="000.0"><button class="btn ghost" id="freqBtn">수신</button></div>
-      <p class="small" id="freqMsg" style="margin:8px 0 0"></p>
-    </div>
-  </section>
+  </div>
 </main>
 
-<!-- ============ 기록 열람 ============ -->
 <style>
-.av{padding-top:30px;padding-bottom:60px}
-.av .doc{margin-top:16px}
-.red{background:#17171a;color:transparent;border-radius:1px;user-select:none}
-.entry{border-top:1px solid #cfcabd;padding:14px 0}
-.entry .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--red)}
-.entry p{margin:6px 0 0;font-size:15px}
-.lockmsg{border:1px dashed var(--line);padding:30px 20px;text-align:center;color:var(--dim)}
+.entry{border-bottom:1px solid var(--line);padding:14px 4px}
+.entry .when{font-size:13.5px;font-weight:700;color:var(--pri)}
+.entry p{margin:4px 0 0;font-size:15px}
+.red{background:#222;color:transparent;user-select:none}
+.freq{margin-top:20px}
+.freq label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 </style>
 <main id="v-archive" hidden>
-  <section class="wrap av">
-    <div id="arcLock" class="lockmsg">열람 권한이 없습니다.<br><span class="small">허가된 주파수로 수신해야 열람할 수 있습니다.</span></div>
-    <article class="doc" id="arcDoc" hidden>
-      <span class="stamp">1급 기밀</span>
-      <div class="docno mono"><span>LK09-TERRA2-LOG</span><span>현장 기록지 · 검열본</span></div>
-      <h2>제2지구 선발 탐사대 (LK-09) 현장 기록지</h2>
-      <p class="small">대원: 대장 최지웅, 부대장 홍주찬, 대원 이승준·신지원 · 기지 상태: 주 전력 차단</p>
+  <div class="sub"><div class="wrap">
+    <div class="bc">홈 &gt; 자료실 &gt; 현장 기록지</div>
+    <h1>자료실</h1>
+  </div></div>
+  <div class="wrap cont">
+    <div id="arcLock">
+      <div class="empty">열람 권한이 없는 자료입니다.<br><span class="small">허가된 주파수로 수신한 대원만 열람할 수 있습니다.</span></div>
+      <div class="freq">
+        <label for="freqIn">수신 주파수 입력 (MHz)</label>
+        <div class="r"><input type="text" id="freqIn" inputmode="decimal" placeholder="000.0"><button class="btn ghost" id="freqBtn">수신</button></div>
+        <p class="small" id="freqMsg" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <article class="bv" id="arcDoc" hidden>
+      <div class="bv-h">
+        <h3>제2지구 선발 탐사대(LK-09) 현장 기록지 [일부 비공개]</h3>
+        <ul class="meta"><li>문서번호<b>LK09-TERRA2-LOG</b></li><li>보안등급<b>1급</b></li><li>작성자<b>1차 탐사대장 최지웅</b></li></ul>
+      </div>
       <div id="entries"></div>
     </article>
-  </section>
+  </div>
 </main>
 
 <style>
-footer{border-top:1px solid var(--line);color:#5d5a54;font-size:12.5px;padding:18px;text-align:center}
+footer{background:#2b2f36;color:#aab0b9;font-size:13px;line-height:1.8}
+footer .wrap{padding-top:22px;padding-bottom:26px}
+footer b{color:#fff}
+footer .dis{margin-top:10px;color:#80868f}
 </style>
-<footer>학교 축제 귀신의 집 부스 홍보용 사이트 · 등장하는 기관·보험사·인물·사건은 모두 허구입니다.</footer>
+<footer><div class="wrap">
+  <b>NASA 심우주탐사국 탐사대모집과</b><br>
+  담당자 신지원 · 대표전화 142-8000 (평일 09:00~18:00 · 야간에는 어떤 전화에도 응답하지 마십시오)<br>
+  <div class="dis">이 누리집은 학교 축제 귀신의 집 부스 홍보용으로 만든 것이며, 등장하는 기관·보험사·인물·사건은 모두 허구입니다.</div>
+</div></footer>
 
 <script>
 {
@@ -484,19 +520,19 @@ if (/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent)) $('
 let glitchUntil = 0;
 const tick = () => {
   const d = new Date();
-  $('clock').textContent = Date.now() < glitchUntil ? 'DAY 3 03:58:00' : `현지 ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  $('clock').textContent = Date.now() < glitchUntil ? 'DAY 3 03:58:00' : `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   const last = new Date(d); last.setHours(3, 58, 0, 0); if (last > d) last.setDate(last.getDate() - 1);
   const m = Math.floor((d - last) / 60000);
-  $('since').textContent = `${Math.floor(m / 60)}h ${pad(m % 60)}m`;
+  $('since').textContent = `${Math.floor(m / 60)}시간 ${m % 60}분`;
 };
 setInterval(tick, 1000); tick();
 setInterval(() => { if (Math.random() < .5) glitchUntil = Date.now() + 900; }, 37000);
-{ const f = new Date(Date.now() + 3 * 864e5); $('docTime').textContent = `작성 ${f.getFullYear()}.${pad(f.getMonth() + 1)}.${pad(f.getDate())} 03:58`; }
+{ const f = new Date(Date.now() + 3 * 864e5); $('docTime').textContent = `${f.getFullYear()}.${pad(f.getMonth() + 1)}.${pad(f.getDate())} 03:58`; }
 
 /* step list */
 const STEPS = ['지원 공고', '동의서·설문', '대원 등록', '심사·선정', '사전 교육', '탑승 승인'];
 const drawSteps = () => {
-  $('stepList').innerHTML = STEPS.map((s, i) => `<li class="${i < S.step ? 'done' : i === S.step ? 'on' : ''}">${i + 1}. ${s}</li>`).join('');
+  $('stepList').innerHTML = STEPS.map((s, i) => `<li class="${i < S.step ? 'done' : i === S.step ? 'on' : ''}"><b>${i < S.step ? '✓' : i + 1}</b>${s}</li>`).join('');
 };
 
 const show = n => {
@@ -600,7 +636,7 @@ $('joinBtn').addEventListener('click', () => {
 });
 function showPolicy() {
   $('policyBox').hidden = false; $('toReg').hidden = false;
-  $('policyBox').innerHTML = `주영생명 가입 완료<br>증권번호 ${esc(S.policy)}<br>보장 개시: 피보험자가 테라-II에 처음 기록된 시점`;
+  $('policyBox').innerHTML = `<b>주영생명</b> 심우주 탐사대원 단체 생명보험 가입이 완료되었습니다.<br>증권번호 ${esc(S.policy)} · 보장 개시: 피보험자가 테라-II에 처음 기록된 시점`;
 }
 if (S.policy) { signed = true; showPolicy(); $('sigMsg').textContent = '서명이 완료되었습니다.'; $('joinBtn').disabled = true; }
 
@@ -634,7 +670,7 @@ function sizeWave(t) {
   const r = wv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
   wv.width = (r.width || 300) * dpr; wv.height = 70 * dpr; wx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const w = wv.width / dpr, h = 70; wx.clearRect(0, 0, w, h);
-  wx.fillStyle = '#9fb3b0';
+  wx.fillStyle = '#1a5fd0';
   for (let x = 0; x < w; x += 4) {
     const a = t ? (Math.sin(x * .09 + t * .01) * .5 + .5) * (Math.random() * .8 + .2) * 28 * Math.min(1, t / 300) : 1;
     wx.fillRect(x, h / 2 - a, 2, a * 2 || 1);
@@ -710,22 +746,26 @@ function ticketHTML() {
   const st = status();
   const t = new Date(S.staff || 0);
   return `<div class="tk ${st === 'lost' ? 'lost' : ''}">
-    <div class="main">
-      <div class="hd"><span>NASA · TERRA-II 2차 선발 탐사대</span><span>LK-10</span></div>
-      <div class="cs">${esc(S.cs)}</div>
-      <dl>
-        <dt>증권번호</dt><dt>동행 대원</dt>
-        <dd>${esc(S.policy)}</dd><dd>${esc(S.party)}명</dd>
-        <dt>탑승 게이트</dt><dt>발급 시각</dt>
-        <dd>${esc(S.ticket.gate)}</dd><dd>${esc(S.ticket.issued)}</dd>
-        <dt>암구호</dt><dt>귀환 예정일</dt>
-        <dd>${S.pw ? esc(S.pw[0] + ' / ' + S.pw[1]) : '교육 이수 후 지급'}</dd><dd>미정</dd>
-      </dl>
-      ${S.sig ? `<img class="sigimg" src="${S.sig}" alt="서명">` : ''}
-      ${st === 'ok' ? `<div class="ok">탑승 확인 ${pad(t.getHours())}:${pad(t.getMinutes())}</div>` : ''}
-      ${st === 'lost' ? `<div class="ok">교신 두절</div>` : ''}
+    <div class="tk-h"><span>제 ${esc(S.ticket.no)} 호</span><span>LK-10</span></div>
+    <h3 class="tk-t">탑승권</h3>
+    <table class="tk-tb"><tbody>
+      <tr><th>콜사인</th><td class="cs">${esc(S.cs)}</td></tr>
+      <tr><th>접수번호</th><td>${esc(S.rcp || '-')}</td></tr>
+      <tr><th>증권번호</th><td>${esc(S.policy)}</td></tr>
+      <tr><th>동행 대원</th><td>${esc(S.party)}명</td></tr>
+      <tr><th>탑승 게이트</th><td>${esc(S.ticket.gate)}</td></tr>
+      <tr><th>발급 일시</th><td>${esc(S.ticket.issued)}</td></tr>
+      <tr><th>사전 교육</th><td>${S.edu ? '이수' : '미이수'}</td></tr>
+      <tr><th>암구호</th><td>${S.pw ? esc(S.pw[0] + ' / ' + S.pw[1]) : '교육 이수 후 지급'}</td></tr>
+      <tr><th>귀환 예정일</th><td>미정</td></tr>
+    </tbody></table>
+    <p class="tk-p">위 사람은 테라-II 2차 선발 탐사대 대원으로 선정되었음을 증명합니다.</p>
+    <div class="tk-f">
+      <div class="tk-sig">${S.sig ? `<img src="${S.sig}" alt="서명">` : ''}대원 서명</div>
+      <div class="tk-org">NASA 심우주탐사국장 <span class="seal">심우주<br>탐사국<br>장의인</span></div>
     </div>
-    <div class="stub"><div><span class="small" style="color:var(--pdim)">탑승 순번</span><b>${esc(S.ticket.no)}</b></div><div class="small" style="color:var(--pdim)">사전 교육<br><b style="font-size:16px">${S.edu ? '이수' : '미이수'}</b></div></div>
+    ${st === 'ok' ? `<div class="ok">탑승 확인<br>${pad(t.getHours())}:${pad(t.getMinutes())}</div>` : ''}
+    ${st === 'lost' ? `<div class="ok">교신<br>두절</div>` : ''}
   </div>`;
 }
 function drawTicketView() {
@@ -733,7 +773,7 @@ function drawTicketView() {
   $('tkB').innerHTML = ticketHTML(); $('tkEmpty').hidden = has; $('staffBox').hidden = !has || !!S.staff;
   const st = status();
   $('tkStatus').innerHTML = !has ? '' :
-    st === 'wait' ? (S.edu ? '상태: <b>탑승 대기</b> · 사전 교육 이수 완료' : '상태: <b>탑승 대기</b> · 부스 입장 전 <a href="#apply" style="color:var(--red2)">사전 교육</a>을 이수해 주십시오.') :
+    st === 'wait' ? (S.edu ? '상태: <b>탑승 대기</b> · 사전 교육 이수 완료' : '상태: <b>탑승 대기</b> · 부스 입장 전 <a href="#apply" style="color:var(--pri2)">사전 교육</a>을 이수해 주십시오.') :
     st === 'ok' ? '상태: <b>탑승 확인 완료</b> · 임무 수행 중' :
     `상태: <b>교신 두절</b> · 잔류 인원: 최지웅, 홍주찬, 신지원, ${esc(S.cs)}`;
 }
@@ -743,7 +783,7 @@ $('staffBtn').addEventListener('click', () => {
 });
 $('freqBtn').addEventListener('click', () => {
   const v = $('freqIn').value.trim();
-  if (parseFloat(v).toFixed(1) === ARCHIVE_FREQ) { S.arc = true; save(); $('freqMsg').textContent = '수신 성공. 기록 열람 권한이 부여되었습니다.'; setTimeout(() => location.hash = '#archive', 800); }
+  if (parseFloat(v).toFixed(1) === ARCHIVE_FREQ) { S.arc = true; save(); $('freqMsg').textContent = '수신 성공. 기록 열람 권한이 부여되었습니다.'; setTimeout(route, 600); }
   else $('freqMsg').textContent = v ? `${v} MHz · 수신되는 신호가 없습니다.` : '';
 });
 
@@ -756,7 +796,7 @@ const RULES = [
   ['광원 통제 수칙', '개인 광원(휴대폰 조명과 화면)을 끄십시오. 기록 장비로 촬영하지 마십시오.', 'DAY 2 21:45 · 관측 장비로 유입된 노이즈'],
   ['긴급 귀환 절차', '임무 수행이 불가능하다고 판단되면 “LK-09 귀환”을 외치십시오. 즉시 회수 요원이 투입됩니다.', '1차 탐사대는 이 절차를 사용하지 못했습니다.']
 ];
-$('rules').innerHTML = RULES.map((r, i) => `<div class="rule"><div class="n">수칙 ${i + 1}</div><h3>${r[0]}</h3><p>${r[1]}</p><div class="why">${r[2]}</div></div>`).join('');
+$('rules').innerHTML = RULES.map((r, i) => `<li class="rule"><span class="n">수칙 ${i + 1}</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="why">근거: ${r[2]}</div></li>`).join('');
 
 const PW = [['테라', '투'], ['안개', '말뚝'], ['이끼', '격벽'], ['심연', '귀환'], ['궤도', '정적'], ['섬광', '저주파']];
 let eduStarted = false;
@@ -800,7 +840,7 @@ function drawNoise() {
       const px = (i / 4) % c.width, py = Math.floor(i / 4 / c.width);
       const dx = (px - 60) / 22, dy = (py - 70) / 52;
       const fig = frame % 90 < 6 && (dx * dx + dy * dy < 1 || (Math.abs(px - 60) < 7 && py > 20 && py < 36));
-      const v = fig ? rnd(40) : rnd(120) + 20;
+      const v = fig ? rnd(40) + 30 : rnd(80) + 150;
       img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
     }
     x.putImageData(img, 0, 0); frame++;
